@@ -422,11 +422,11 @@
         <div class="stat-row">
           <div class="stat-card">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <b>15 Soal</b><span>Pilihan ganda</span>
+            <b>5 Soal</b><span>Pilihan ganda</span>
           </div>
           <div class="stat-card">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <b>1.500</b><span>Skor maks.</span>
+            <b>500</b><span>Skor maks.</span>
           </div>
           <div class="stat-card">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -448,7 +448,7 @@
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>Jawab 15 soal</span>
+              <span>Jawab 5 soal</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -509,7 +509,7 @@
         </div>
 
         <div class="progress-meta">
-          <span id="q-counter">Soal 1 dari 15</span>
+          <span id="q-counter">Soal 1 dari 5</span>
           <span id="q-answered-count">Terjawab: 0</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -814,9 +814,8 @@
           explain: "Investor menanamkan modal dengan harapan memperoleh keuntungan dan dividen, sehingga ia menilai kinerja serta prospek perusahaan dari laporan keuangannya." }
       ];
 
-      var PER_LEVEL = 5;            // 5 soal x 3 babak = 15 soal
-      var TOTAL_Q = 15;
-      var POINTS_PER_Q = 100;       // skor = 100 per jawaban benar, maks 1500
+      var TOTAL_Q = 5;
+      var POINTS_PER_Q = 100;       // skor = 100 per jawaban benar, maks 500
 
       var state = null;
       var clockId = null;
@@ -841,12 +840,14 @@
         return a;
       }
       function pickQuestions() {
+        // Total 5 soal: 2 mudah (Babak 1), 2 sedang (Babak 2), 1 sulit (Babak 3)
+        var counts = { 1: 2, 2: 2, 3: 1 };
         var picked = [];
         [1, 2, 3].forEach(function (lv) {
           var pool = shuffle(QUESTIONS.filter(function (q) { return q.level === lv; }));
-          picked = picked.concat(pool.slice(0, PER_LEVEL));
+          picked = picked.concat(pool.slice(0, counts[lv]));
         });
-        return picked;
+        return picked.slice(0, TOTAL_Q);
       }
       function fmtDur(sec) {
         sec = Math.max(0, Math.round(sec));
