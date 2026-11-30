@@ -59,7 +59,10 @@
       html, body { margin: 0; padding: 0; }
       body {
         font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        background: var(--bg);
+        background:
+          radial-gradient(720px 340px at 12% -60px, rgba(14,107,69,.14), transparent 65%),
+          radial-gradient(640px 320px at 96% 120px, rgba(232,147,12,.12), transparent 60%),
+          var(--bg);
         color: var(--ink);
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
@@ -72,8 +75,11 @@
       @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
       /* ---------- Landing ---------- */
-      .hero-band { background: linear-gradient(135deg, var(--brand) 0%, #0a4f33 100%); color: #fff; border-radius: 20px; padding: 22px 18px; margin-bottom: 18px; box-shadow: 0 6px 0 rgba(0,0,0,.12); }
-      .hero-band .topic-chip { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.25); }
+      .hero-band { position: relative; overflow: hidden; background: linear-gradient(135deg, #128a5c 0%, var(--brand) 42%, #073d26 100%); color: #fff; border-radius: 24px; padding: 26px 20px 20px; margin-bottom: 16px; box-shadow: 0 14px 30px rgba(10,79,51,.28), 0 5px 0 rgba(0,0,0,.12); }
+      .hero-band::before { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(255,209,102,.35), transparent 68%); top: -150px; right: -70px; pointer-events: none; }
+      .hero-band::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; border: 26px solid rgba(255,255,255,.07); bottom: -110px; left: -50px; pointer-events: none; }
+      .hero-band > * { position: relative; z-index: 1; }
+      .hero-band .topic-chip { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.25); backdrop-filter: blur(4px); }
       .topic-chip {
         display: inline-flex; align-items: center; gap: 8px;
         background: var(--brand-soft); color: var(--brand-dark);
@@ -81,30 +87,35 @@
         padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line);
       }
       h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); line-height: 1.12; font-weight: 800; margin: 16px 0 10px; letter-spacing: 0.01em; }
-      .hero-band h1 { color: #fff; margin-top: 12px; }
+      .hero-band h1 { color: #fff; margin-top: 14px; font-size: clamp(2.3rem, 8vw, 3.4rem); letter-spacing: .02em; text-shadow: 0 3px 18px rgba(0,0,0,.22); }
       .hero-band h1 .hl { color: #ffd166; }
       h1 .hl { color: var(--brand); }
       .lede { color: var(--ink-soft); font-size: 1.02rem; margin: 0 0 22px; max-width: 56ch; }
-      .hero-band .lede { color: #e6f2ea; margin-bottom: 4px; }
-      .hero-art { display: block; width: 100%; max-width: 420px; margin: 14px auto 4px; }
+      .hero-band .lede { color: #e6f2ea; margin-bottom: 2px; font-size: 1.05rem; }
+      .hero-band .lede b { color: #ffd166; }
+      .hero-art { display: block; width: 100%; max-width: 440px; margin: 16px auto 2px; animation: heroFloat 5s ease-in-out infinite; }
+      @keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
       .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
       .stat-card {
         background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
-        padding: 12px 10px; text-align: center; box-shadow: var(--shadow);
+        padding: 14px 10px 12px; text-align: center; box-shadow: var(--shadow);
+        transition: transform .16s ease, border-color .16s ease;
       }
-      .stat-card svg { display: block; margin: 0 auto 4px; }
+      .stat-card:hover { transform: translateY(-3px); border-color: var(--brand); }
+      .stat-card svg { display: block; margin: 0 auto 6px; background: var(--surface-2); border-radius: 10px; padding: 6px; width: 34px; height: 34px; }
       .stat-card b { display: block; font-size: 1.05rem; }
       .stat-card span { font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; }
 
       .btn-play {
         display: flex; align-items: center; justify-content: center; gap: 10px;
         width: 100%; border: none; border-radius: var(--radius);
-        background: var(--brand); color: #fff;
-        font-size: 1.15rem; font-weight: 800; padding: 16px 20px;
-        box-shadow: 0 5px 0 var(--brand-dark);
-        transition: transform 0.08s ease, box-shadow 0.08s ease;
+        background: linear-gradient(135deg, #128a5c, var(--brand) 55%, var(--brand-dark)); color: #fff;
+        font-size: 1.15rem; font-weight: 800; padding: 16px 20px; letter-spacing: .03em;
+        box-shadow: 0 5px 0 var(--brand-dark), 0 12px 24px rgba(14,107,69,.25);
+        transition: transform 0.08s ease, box-shadow 0.08s ease, filter .15s ease;
       }
+      .btn-play:hover { filter: brightness(1.06); }
       .btn-play:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand-dark); }
       .btn-play:disabled { opacity: 0.6; cursor: wait; }
       @media (prefers-color-scheme: dark) { .btn-play { color: #0d1712; box-shadow: 0 5px 0 #060d09; } .btn-play:active { box-shadow: 0 1px 0 #060d09; } }
@@ -114,22 +125,25 @@
       @media (min-width: 520px) { .btn-row { grid-template-columns: 1fr 1fr; } }
       .back-link { background: none; border: none; color: var(--brand); font-weight: 800; padding: 8px 0; text-align: left; }
 
-      .howto { margin-top: 26px; }
-      .howto h2, .materi h2 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; }
+      .howto { margin-top: 24px; }
+      .howto h2, .materi h2 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+      .howto h2::after, .materi h2::after { content: ""; flex: 1; height: 2px; background: var(--line); border-radius: 2px; }
       .howto ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-      .howto li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 0.93rem; }
-      .howto li svg { flex: none; margin-top: 2px; }
+      @media (min-width: 560px) { .howto ul { grid-template-columns: repeat(3, 1fr); } }
+      .howto li { display: flex; gap: 9px; align-items: center; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 0.92rem; font-weight: 600; box-shadow: var(--shadow); }
+      .howto li svg { flex: none; }
 
-      .materi { margin-top: 26px; }
+      .materi { margin-top: 24px; }
       .party-grid { display: grid; gap: 12px; }
       @media (min-width: 560px) { .party-grid { grid-template-columns: 1fr 1fr; } }
       .party-card { border-radius: var(--radius); padding: 16px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
-      .party-card h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .party-card.in { border-top: 5px solid var(--brand); }
+      .party-card.ex { border-top: 5px solid var(--accent); }
+      .party-card h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
       .party-card p { margin: 0 0 10px; font-size: 0.86rem; color: var(--ink-soft); }
-      .party-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-      .party-card li { font-size: 0.9rem; }
-      .party-card li b { display: block; }
-      .party-card li span { color: var(--ink-soft); font-size: 0.85rem; }
+      .party-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+      .party-card li { font-size: 0.88rem; background: var(--surface-2); border-radius: 999px; padding: 5px 11px; font-weight: 700; }
+      .party-card li b { font-weight: 700; }
       .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
       .dot-in { background: var(--brand); }
       .dot-ex { background: var(--accent); }
@@ -163,10 +177,10 @@
       @media (prefers-color-scheme: dark) { .cheat-banner { background: #3a2c12; color: #f2c66d; } }
 
       .progress-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
-      .progress-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
-      .progress-fill { height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.35s ease; width: 0%; }
+      .progress-track { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+      .progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand), #35b57e 60%, var(--accent)); border-radius: 999px; transition: width 0.35s ease; width: 0%; }
 
-      .q-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 18px; margin-top: 14px; position: relative; }
+      .q-card { background: var(--surface); border: 1.5px solid var(--line); border-top: 5px solid var(--brand); border-radius: 20px; box-shadow: 0 10px 26px rgba(18,41,30,.08), var(--shadow); padding: 20px 18px; margin-top: 14px; position: relative; }
       .q-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
       .tag { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
       .tag-level { background: var(--surface-2); color: var(--ink-soft); }
@@ -185,7 +199,7 @@
         transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
         min-height: 56px; width: 100%;
       }
-      .opt:hover { border-color: var(--brand); }
+      .opt:hover { border-color: var(--brand); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(18,41,30,.08); }
       .opt:active { transform: scale(0.99); }
       .opt .letter {
         flex: none; width: 32px; height: 32px; border-radius: 9px;
@@ -216,7 +230,7 @@
       .nav-dot.current { outline: 3px solid var(--accent); outline-offset: 1px; }
 
       /* ---------- Result ---------- */
-      .result-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 26px 20px; text-align: center; margin-top: 8px; }
+      .result-card { background: linear-gradient(180deg, var(--brand-soft), var(--surface) 42%); border: 1.5px solid var(--line); border-radius: 24px; box-shadow: 0 12px 28px rgba(18,41,30,.10), var(--shadow); padding: 26px 20px; text-align: center; margin-top: 8px; }
       .result-card h2 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 800; }
       .result-card .rank { color: var(--brand); font-weight: 700; font-size: 0.98rem; margin: 10px 0 0; }
       .ring-wrap { position: relative; width: 168px; height: 168px; margin: 14px auto 4px; }
@@ -268,6 +282,11 @@
       @media (prefers-color-scheme: dark) { .badge.warn { color: var(--accent); } }
       .badge.bad { background: var(--bad-bg); color: var(--bad); }
       .btn-detail { background: var(--brand-soft); color: var(--brand-dark); border: 1.5px solid var(--brand); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 0.85rem; min-height: 40px; white-space: nowrap; }
+      .row-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+      .btn-delete { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 0.85rem; min-height: 40px; white-space: nowrap; }
+      .btn-delete:hover { background: var(--bad); color: #fff; }
+      .btn-danger { background: var(--bad); border: 2px solid var(--bad); color: #fff; border-radius: 12px; padding: 12px; font-weight: 800; width: 100%; }
+      .btn-danger:disabled { opacity: 0.6; cursor: wait; }
       .empty-state { padding: 34px 18px; text-align: center; color: var(--ink-soft); }
       .empty-state b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
       .admin-msg { font-weight: 700; min-height: 1.3em; margin: 8px 0; }
@@ -306,7 +325,7 @@
       .pod.first .pscore { color: var(--gold); font-size: 1.3rem; }
       .pod .crown { font-size: 1.5rem; line-height: 1; }
       .pod-bar { margin-top: 10px; border-radius: 12px 12px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px; font-weight: 800; font-size: 1.5rem; color: #fff; }
-      .pod.first .pod-bar { height: 118px; background: linear-gradient(180deg, var(--gold), #c47606); }
+      .pod.first .pod-bar { height: 118px; background: linear-gradient(180deg, var(--gold), #c47606); box-shadow: 0 -6px 22px rgba(232,147,12,.35); }
       .pod.second .pod-bar { height: 86px; background: linear-gradient(180deg, var(--silver), #6e828a); }
       .pod.third .pod-bar { height: 64px; background: linear-gradient(180deg, var(--bronze), #8a5a2a); }
       .pod.first.revealed .avatar { animation: championPulse 1.6s ease infinite; }
@@ -348,6 +367,9 @@
       .detail-item.ok { border-color: var(--good); background: var(--good-bg); }
       .detail-item.no { border-color: var(--bad); background: var(--bad-bg); }
 
+      /* ---------- Kartu hasil (pratinjau unduhan) ---------- */
+      .card-preview { display: block; width: 100%; max-width: 340px; margin: 4px auto 16px; border-radius: 18px; box-shadow: 0 16px 34px rgba(6,40,24,.35); }
+
       .hidden { display: none !important; }
       #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 95; }
       .confetti-piece { position: absolute; top: -14px; border-radius: 3px; animation: fall linear forwards; }
@@ -363,7 +385,7 @@
         .pod.first .pname { font-size: 0.98rem; }
       }
       @media (prefers-reduced-motion: reduce) {
-        section.screen, .modal, .countdown-overlay .cd-num.pop, .pod.first.revealed .avatar { animation: none; }
+        section.screen, .modal, .countdown-overlay .cd-num.pop, .pod.first.revealed .avatar, .hero-art { animation: none; }
         .confetti-piece { animation: none; }
         .opt, .btn-play, .progress-fill, .ring-fg, .pod { transition: none; }
         .pod { opacity: 1; transform: none; }
@@ -381,7 +403,7 @@
             Akuntansi
           </span>
           <h1>ECONOMICS <span class="hl">QUIZ</span></h1>
-          <p class="lede">Kuis <b>pemakaian informasi akuntansi</b> — pihak <b>internal</b> &amp; <b>eksternal</b>.</p>
+          <p class="lede">Pemakai Informasi Akuntansi · <b>Internal</b> &amp; <b>Eksternal</b></p>
           <svg class="hero-art" viewBox="0 0 420 150" fill="none" aria-hidden="true">
             <rect x="30" y="96" width="34" height="38" rx="5" fill="#ffd166" opacity="0.85"/>
             <rect x="78" y="76" width="34" height="58" rx="5" fill="#ffffff" opacity="0.55"/>
@@ -400,15 +422,15 @@
         <div class="stat-row">
           <div class="stat-card">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <b>15 Soal</b><span>pilihan ganda</span>
+            <b>15 Soal</b><span>Pilihan ganda</span>
           </div>
           <div class="stat-card">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <b>100 Poin</b><span>per soal benar</span>
+            <b>1.500</b><span>Skor maks.</span>
           </div>
           <div class="stat-card">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <b>Skor Langsung</b><span>+ pembahasan</span>
+            <b>Pembahasan</b><span>Di akhir kuis</span>
           </div>
         </div>
 
@@ -419,43 +441,42 @@
         <button class="btn-secondary" id="btn-open-admin" type="button">Panel Admin</button>
 
         <div class="howto">
-          <h2>Cara Main</h2>
           <ul>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>Isi <b>nama, kelas, NIM</b>.</span>
+              <span>Isi identitas</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>Jawab <b>15 soal</b> — bisa pindah soal &amp; ubah jawaban.</span>
+              <span>Jawab 15 soal</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span><b>Tetap di halaman ini</b> — pindah tab tercatat. Soal diacak.</span>
+              <span>Jangan pindah tab</span>
             </li>
           </ul>
         </div>
 
         <div class="materi">
-          <h2>Materi Singkat</h2>
+          <h2>Sekilas Materi</h2>
           <div class="party-grid">
-            <div class="party-card">
+            <div class="party-card in">
               <h3><span class="dot dot-in"></span>Internal</h3>
               <ul>
-                <li><b>Pemilik</b></li>
-                <li><b>Manajer</b></li>
-                <li><b>Karyawan</b></li>
+                <li>Pemilik</li>
+                <li>Manajer</li>
+                <li>Karyawan</li>
               </ul>
             </div>
-            <div class="party-card">
+            <div class="party-card ex">
               <h3><span class="dot dot-ex"></span>Eksternal</h3>
               <ul>
-                <li><b>Investor</b></li>
-                <li><b>Kreditor</b></li>
-                <li><b>Pemerintah</b></li>
-                <li><b>Pelanggan</b></li>
-                <li><b>Pemasok</b></li>
-                <li><b>Masyarakat</b></li>
+                <li>Investor</li>
+                <li>Kreditor</li>
+                <li>Pemerintah</li>
+                <li>Pelanggan</li>
+                <li>Pemasok</li>
+                <li>Masyarakat</li>
               </ul>
             </div>
           </div>
@@ -466,14 +487,13 @@
       <section id="screen-identity" class="screen hidden">
         <button class="back-link" id="btn-back-start" type="button">&larr; Kembali</button>
         <div class="form-card">
-          <h1>Identitas</h1>
-          <p class="sub">Isi sebelum mulai.</p>
+          <h1>Identitas Mahasiswa</h1>
           <div class="form-error" id="identity-error"></div>
           <div class="field"><label for="input-name">Nama Lengkap *</label><input id="input-name" type="text" autocomplete="name" maxlength="60" placeholder="Nama lengkap" /></div>
-          <div class="field"><label for="input-class">Kelas *</label><input id="input-class" type="text" maxlength="30" placeholder="Contoh: Kelas A" /></div>
+          <div class="field"><label for="input-class">Kelas *</label><input id="input-class" type="text" maxlength="30" placeholder="Mis. Kelas A" /></div>
           <div class="field"><label for="input-nim">NIM *</label><input id="input-nim" type="text" inputmode="numeric" maxlength="30" placeholder="NIM" /></div>
           <button class="btn-play" id="btn-start" type="button">Lanjutkan</button>
-          <div class="secure-note"><span aria-hidden="true">🛡️</span><span>Tetap di halaman ini selama kuis. Pindah tab tercatat.</span></div>
+          <div class="secure-note"><span aria-hidden="true">🛡️</span><span>Jangan pindah tab — tercatat sebagai pelanggaran.</span></div>
         </div>
       </section>
 
@@ -481,7 +501,7 @@
       <section id="screen-game" class="screen hidden no-select">
         <div class="cheat-banner" id="cheat-banner" role="alert"></div>
         <div class="hud">
-          <span class="hud-pill player-pill" id="hud-player">Peserta</span>
+          <span class="hud-pill player-pill" id="hud-player">Mahasiswa</span>
           <span class="hud-pill time" id="hud-time">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span id="elapsed-val">00:00</span>
@@ -510,7 +530,6 @@
 
         <div class="nav-grid-wrap">
           <h3>Peta Soal</h3>
-          <p>Hijau = sudah dijawab.</p>
           <div class="nav-grid" id="nav-grid"></div>
         </div>
       </section>
@@ -528,18 +547,18 @@
             <div class="ring-center"><b id="ring-pct">0%</b><span>NILAI</span></div>
           </div>
           <p class="final-score" id="result-score">0</p>
-          <p class="final-label">SKOR AKHIR (MAKS 1500)</p>
+          <p class="final-label">SKOR AKHIR</p>
           <div class="result-stats">
-            <div class="stat-card"><b id="rs-correct">0</b><span>Jawaban benar</span></div>
-            <div class="stat-card"><b id="rs-wrong">0</b><span>Jawaban salah</span></div>
-            <div class="stat-card"><b id="rs-time">0:00</b><span>Waktu pengerjaan</span></div>
+            <div class="stat-card"><b id="rs-correct">0</b><span>Benar</span></div>
+            <div class="stat-card"><b id="rs-wrong">0</b><span>Salah</span></div>
+            <div class="stat-card"><b id="rs-time">0:00</b><span>Waktu</span></div>
           </div>
           <p class="rank" id="result-rank"></p>
           <div class="send-status" id="send-status" role="status"></div>
-          <button class="btn-outline hidden" id="btn-retry-send" type="button" style="margin-bottom:12px">Kirim Ulang Hasil</button>
-          <div class="code-box"><b>Kode Hasil</b><code id="result-code">—</code><p style="margin:8px 0 0;font-size:.85rem;color:var(--ink-soft)">Simpan kode ini sebagai bukti.</p></div>
+          <button class="btn-outline hidden" id="btn-retry-send" type="button" style="margin-bottom:12px">Kirim Ulang</button>
+          <div class="code-box"><b>Kode Hasil</b><code id="result-code">—</code></div>
           <div class="btn-row">
-            <button class="btn-outline" id="btn-copy-code" type="button">Salin Kode Hasil</button>
+            <button class="btn-outline" id="btn-copy-code" type="button">Salin Kode</button>
             <button class="btn-outline" id="btn-download" type="button">Unduh Kartu Hasil</button>
           </div>
           <p id="copy-msg" style="font-weight:700;color:var(--good);min-height:1.2em;margin:8px 0 0"></p>
@@ -557,12 +576,10 @@
         <button class="back-link" id="btn-back-home" type="button">&larr; Kembali</button>
         <div class="admin-head">
           <h1>Dashboard Admin</h1>
-          <p class="lede" style="margin-bottom:0">Semua hasil peserta.</p>
         </div>
 
         <div class="form-card" id="admin-login">
           <h1 style="font-size:1.3rem">Masuk Admin</h1>
-          <p class="sub">Masukkan token admin.</p>
           <div class="form-error" id="admin-error"></div>
           <div class="field"><label for="input-token">Token Admin</label><input id="input-token" type="password" autocomplete="off" placeholder="Ketik token admin" /></div>
           <button class="btn-play" id="btn-admin-login" type="button">Buka Dashboard</button>
@@ -570,16 +587,17 @@
 
         <div id="admin-panel" class="hidden">
           <div class="admin-stats">
-            <div class="stat-card"><b id="adm-total">0</b><span>Total peserta</span></div>
-            <div class="stat-card"><b id="adm-done">0</b><span>Sudah selesai</span></div>
+            <div class="stat-card"><b id="adm-total">0</b><span>Mahasiswa</span></div>
+            <div class="stat-card"><b id="adm-done">0</b><span>Selesai</span></div>
             <div class="stat-card"><b id="adm-pending">0</b><span>Belum selesai</span></div>
-            <div class="stat-card"><b id="adm-top">0</b><span>Nilai tertinggi</span></div>
-            <div class="stat-card"><b id="adm-avg">0</b><span>Rata-rata skor</span></div>
+            <div class="stat-card"><b id="adm-top">0</b><span>Tertinggi</span></div>
+            <div class="stat-card"><b id="adm-avg">0</b><span>Rata-rata</span></div>
           </div>
 
           <div class="toolbar">
             <button class="btn-nav primary" id="btn-refresh" type="button">↻ Refresh</button>
             <button class="btn-nav" id="btn-toggle-results" type="button">Sembunyikan Hasil</button>
+            <button class="btn-nav" id="btn-export-xls" type="button">📥 Unduh Spreadsheet</button>
             <button class="btn-nav" id="btn-show-board" type="button">🏆 Leaderboard</button>
             <button class="btn-nav" id="btn-logout" type="button">Ganti Token</button>
           </div>
@@ -599,7 +617,6 @@
               </table>
               <div class="empty-state hidden" id="admin-empty">
                 <b>Belum ada hasil</b>
-                Tekan Refresh.
               </div>
               <div class="empty-state hidden" id="admin-nomatch">
                 <b>Tidak ditemukan</b>
@@ -614,7 +631,6 @@
         <div class="board-head">
           <span class="topic-chip">🏆 Peringkat</span>
           <h1>HASIL KUIS</h1>
-          <p>Skor tertinggi, waktu tercepat.</p>
         </div>
         <div class="podium" id="podium"></div>
         <div class="rank-list hidden" id="rank-list"></div>
@@ -654,7 +670,35 @@
         <h2 id="detail-title">Detail Jawaban</h2>
         <div class="detail-head" id="detail-head"></div>
         <div id="detail-list"></div>
-        <button class="btn-play" id="btn-detail-close" type="button" style="margin-top:12px">Tutup</button>
+        <div class="btn-row">
+          <button class="btn-delete" id="btn-detail-delete" type="button" style="min-height:48px">🗑️ Hapus Penjawab</button>
+          <button class="btn-play" id="btn-detail-close" type="button" style="margin-top:0">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal konfirmasi hapus penjawab -->
+    <div class="modal-overlay" id="modal-delete">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <h2 id="delete-title">Hapus Penjawab?</h2>
+        <p id="delete-text"></p>
+        <p class="admin-msg err" id="delete-msg" role="status"></p>
+        <div class="btn-row">
+          <button class="btn-outline" id="btn-delete-no" type="button">Batal</button>
+          <button class="btn-danger" id="btn-delete-yes" type="button">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal kartu hasil -->
+    <div class="modal-overlay" id="modal-card">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="card-title" style="text-align:center">
+        <h2 id="card-title">Kartu Hasil Kamu</h2>
+        <img class="card-preview" id="card-preview-img" alt="Kartu hasil kuis" />
+        <div class="btn-row">
+          <button class="btn-outline" id="btn-card-close" type="button">Tutup</button>
+          <button class="btn-play" id="btn-card-save" type="button" style="margin-top:0">Unduh PNG</button>
+        </div>
       </div>
     </div>
 
@@ -783,6 +827,8 @@
       var sendState = "idle";       // idle | pending | ok | fail
       var adminRows = [];           // data dari aksi list (server)
       var resultsHidden = false;
+      var detailRow = null;         // baris yang sedang dibuka di modal detail
+      var pendingDelete = null;     // baris yang menunggu konfirmasi hapus
 
       var $ = function (id) { return document.getElementById(id); };
 
@@ -999,8 +1045,8 @@
         var done = answeredCount();
         var left = state.items.length - done;
         $("confirm-text").textContent = left > 0
-          ? ("Baru terjawab " + done + " dari " + state.items.length + ". Yang kosong dihitung salah. Akhiri sekarang?")
-          : "Semua soal terjawab. Akhiri sekarang?";
+          ? (done + " dari " + state.items.length + " terjawab. Yang kosong = salah.")
+          : "Semua soal terjawab.";
         $("modal-confirm").classList.add("show");
       }
 
@@ -1045,10 +1091,10 @@
       }
 
       function gradeMessage(pct) {
-        if (pct >= 90) return "Luar biasa! Materi sudah dikuasai. 🎉";
-        if (pct >= 75) return "Hebat! Sudah paham internal & eksternal.";
-        if (pct >= 55) return "Bagus! Cek lagi pembahasan di bawah.";
-        return "Selesai! Pelajari lagi pembahasan di bawah.";
+        if (pct >= 90) return "Luar biasa! 🎉";
+        if (pct >= 75) return "Hebat!";
+        if (pct >= 55) return "Bagus — cek pembahasan di bawah.";
+        return "Cek pembahasan di bawah.";
       }
 
       function renderResult() {
@@ -1140,7 +1186,7 @@
           setSendStatus("ok", "✅ Hasil terkirim.");
         }).catch(function () {
           sendState = "fail";
-          setSendStatus("fail", "⚠️ Gagal terkirim. Coba Kirim Ulang atau tunjukkan Kode Hasil ke dosen.");
+          setSendStatus("fail", "⚠️ Gagal terkirim — coba Kirim Ulang.");
         });
       }
 
@@ -1194,6 +1240,7 @@
           durasi: toNum(pickField(r, ["durasi", "Durasi", "waktu_pengerjaan"])),
           pelanggaran: toNum(pickField(r, ["pelanggaran", "Pelanggaran"])) || 0,
           kode: String(pickField(r, ["kode", "Kode"]) || ""),
+          rowId: String(pickField(r, ["id", "ID", "rowId", "baris"]) || ""),
           waktu: String(pickField(r, ["waktu", "Waktu", "timestamp", "Timestamp", "tanggal"]) || ""),
           selesai: selesai,
           statusLabel: statusRaw || (selesai ? "Selesai" : "Belum selesai"),
@@ -1233,7 +1280,7 @@
             throw new Error(resp.error || "Token ditolak server.");
           }
           adminRows = extractRows(resp);
-          setAdminMsg("✅ " + adminRows.length + " peserta.", "ok");
+          setAdminMsg("✅ " + adminRows.length + " mahasiswa.", "ok");
           renderAdmin();
         }).catch(function (err) {
           $("btn-refresh").disabled = false;
@@ -1292,8 +1339,9 @@
             '<td data-label="NIM">' + esc(r.nim) + "</td>" +
             '<td data-label="Skor" class="num"><b>' + (r.skor == null ? "—" : r.skor) + "</b></td>" +
             '<td data-label="Status">' + statusBadge + "</td>" +
-            '<td data-label="Aksi"><button type="button" class="btn-detail">Detail</button></td>';
+            '<td data-label="Aksi"><span class="row-actions"><button type="button" class="btn-detail">Detail</button><button type="button" class="btn-delete">Hapus</button></span></td>';
           tr.querySelector(".btn-detail").addEventListener("click", function () { openDetail(r); });
+          tr.querySelector(".btn-delete").addEventListener("click", function () { requestDelete(r); });
           tbody.appendChild(tr);
         });
         $("admin-empty").classList.toggle("hidden", total !== 0);
@@ -1301,6 +1349,7 @@
       }
 
       function openDetail(r) {
+        detailRow = r;
         $("detail-head").innerHTML =
           "<b>" + esc(r.nama) + "</b> • " + esc(r.kelas) + " • NIM " + esc(r.nim) + "<br>" +
           "Skor akhir: <b>" + (r.skor == null ? "—" : r.skor) + "</b>" +
@@ -1321,13 +1370,109 @@
             d.className = "detail-item " + (benar ? "ok" : "no");
             d.innerHTML =
               '<p class="dq">' + (i + 1) + ". " + esc(j.q || j.soal || "") + "</p>" +
-              '<p class="da">Jawaban peserta: <b>' + esc(j.pilih || j.jawaban || "—") + "</b><br>" +
+              '<p class="da">Jawaban: <b>' + esc(j.pilih || j.jawaban || "—") + "</b><br>" +
               "Kunci jawaban: <b>" + esc(j.kunci || "—") + "</b> • " +
               (benar ? '<span style="color:var(--good);font-weight:800">✓ Benar</span>' : '<span style="color:var(--bad);font-weight:800">✗ Salah</span>') + "</p>";
             list.appendChild(d);
           });
         }
         $("modal-detail").classList.add("show");
+      }
+
+      // ================= HAPUS PENJAWAB =================
+      function requestDelete(r) {
+        if (!r) return;
+        pendingDelete = r;
+        $("delete-text").textContent =
+          "Hapus hasil milik " + r.nama + " (" + r.kelas + " • NIM " + r.nim +
+          (r.skor != null ? " • Skor " + r.skor : "") +
+          ")? Data terhapus permanen dari server dan tidak bisa dikembalikan.";
+        $("delete-msg").textContent = "";
+        var btn = $("btn-delete-yes");
+        btn.disabled = false;
+        btn.textContent = "Ya, Hapus";
+        $("modal-detail").classList.remove("show");
+        $("modal-delete").classList.add("show");
+      }
+      function closeDeleteModal() {
+        $("modal-delete").classList.remove("show");
+        pendingDelete = null;
+      }
+      function confirmDelete() {
+        if (!pendingDelete) return;
+        var r = pendingDelete;
+        var btn = $("btn-delete-yes");
+        btn.disabled = true;
+        btn.textContent = "Menghapus…";
+        $("delete-msg").textContent = "";
+        apiPost({
+          action: "delete", token: getToken(),
+          nama: r.nama, kelas: r.kelas, nim: r.nim,
+          kode: r.kode, waktu: r.waktu, id: r.rowId
+        }).then(function (resp) {
+          if (!resp || resp.ok === false || resp.error || resp.raw) {
+            throw new Error((resp && resp.error) ? resp.error : "server belum mengonfirmasi penghapusan");
+          }
+          adminRows = adminRows.filter(function (x) { return x !== r; });
+          if (detailRow === r) detailRow = null;
+          closeDeleteModal();
+          renderAdmin();
+          setAdminMsg("🗑️ " + r.nama + " (NIM " + r.nim + ") terhapus.", "ok");
+        }).catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = "Ya, Hapus";
+          $("delete-msg").textContent = "⚠️ Gagal menghapus: " + (err && err.message ? err.message : "koneksi bermasalah") + ". Data belum terhapus — Apps Script perlu mendukung aksi delete.";
+        });
+      }
+
+      // ================= UNDUH SPREADSHEET (EXCEL) =================
+      function downloadSpreadsheet() {
+        if (!adminRows.length) { setAdminMsg("Belum ada data untuk diunduh.", "err"); return; }
+        var rows = sortedRows();
+        var head = ["No", "Waktu", "Nama", "Kelas", "NIM", "Skor", "Benar", "Salah", "Nilai (%)", "Durasi", "Pelanggaran", "Status", "Kode Hasil"];
+        var widths = [48, 170, 230, 110, 150, 70, 70, 70, 90, 90, 110, 130, 240];
+        var tgl = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">' +
+          "<style>" +
+          "table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12pt}" +
+          ".title{font-size:16pt;font-weight:bold;color:#0a4f33}" +
+          ".sub{font-size:11pt;color:#47604f}" +
+          "th{background:#0e6b45;color:#ffffff;font-weight:bold;border:1px solid #0a4f33;padding:8px 10px;text-align:left}" +
+          "td{border:1px solid #c9dccf;padding:7px 10px;vertical-align:top}" +
+          "tr.alt td{background:#eef4f0}" +
+          ".num{text-align:right}.txt{mso-number-format:'\\@'}" +
+          "</style></head><body><table>" +
+          widths.map(function (w) { return '<col width="' + w + '">'; }).join("") +
+          '<tr><td class="title" colspan="' + head.length + '">Hasil Kuis Ekonomi — Pemakai Informasi Akuntansi</td></tr>' +
+          '<tr><td class="sub" colspan="' + head.length + '">Diekspor ' + esc(tgl) + " • " + rows.length + " mahasiswa</td></tr>" +
+          "<tr>" + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+        rows.forEach(function (r, i) {
+          var pct = r.persentase != null ? r.persentase : (r.skor != null ? Math.round(r.skor / (TOTAL_Q * POINTS_PER_Q) * 100) : "");
+          var cells = [
+            '<td class="num">' + (i + 1) + "</td>",
+            "<td>" + esc(r.waktu || "") + "</td>",
+            "<td><b>" + esc(r.nama) + "</b></td>",
+            "<td>" + esc(r.kelas) + "</td>",
+            '<td class="txt">' + esc(r.nim) + "</td>",
+            '<td class="num">' + (r.skor == null ? "" : r.skor) + "</td>",
+            '<td class="num">' + (r.benar == null ? "" : r.benar) + "</td>",
+            '<td class="num">' + (r.salah == null ? "" : r.salah) + "</td>",
+            '<td class="num">' + pct + "</td>",
+            "<td>" + (r.durasi == null ? "" : fmtDur(r.durasi)) + "</td>",
+            '<td class="num">' + (r.pelanggaran || 0) + "</td>",
+            "<td>" + esc(r.statusLabel) + "</td>",
+            '<td class="txt">' + esc(r.kode || "") + "</td>"
+          ];
+          html += '<tr' + (i % 2 ? ' class="alt"' : "") + ">" + cells.join("") + "</tr>";
+        });
+        html += "</table></body></html>";
+        var blob = new Blob(["\ufeff" + html], { type: "application/vnd.ms-excel" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "hasil-kuis-ekonomi.xls";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        setAdminMsg("📥 Spreadsheet terunduh (" + rows.length + " mahasiswa).", "ok");
       }
 
       // ================= LEADERBOARD & PENGUMUMAN =================
@@ -1445,17 +1590,199 @@
         var done = function () { $("copy-msg").textContent = "✅ Kode tersalin!"; };
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(lastResultCode).then(done, done); } else { done(); }
       });
+      // ================= KARTU HASIL (PNG) =================
+      var cardCanvas = null;
+      function rrPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function fitFont(ctx, text, weight, startSize, maxWidth, family) {
+        var size = startSize;
+        ctx.font = weight + " " + size + "px " + family;
+        while (size > 22 && ctx.measureText(text).width > maxWidth) {
+          size -= 4;
+          ctx.font = weight + " " + size + "px " + family;
+        }
+      }
+      function gradeLabel(pct) {
+        if (pct >= 90) return "LUAR BIASA";
+        if (pct >= 75) return "HEBAT";
+        if (pct >= 55) return "BAGUS";
+        return "TETAP SEMANGAT";
+      }
+      function drawResultCard() {
+        var p = lastPayload;
+        var W = 1080, H = 1350;
+        var cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext("2d");
+        var F = '"Plus Jakarta Sans","Segoe UI",Arial,sans-serif';
+
+        // Latar gradasi hijau khas kuis
+        var g = ctx.createLinearGradient(0, 0, W * 0.4, H);
+        g.addColorStop(0, "#128a5c");
+        g.addColorStop(0.45, "#0e6b45");
+        g.addColorStop(1, "#063d24");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Cahaya emas + lingkaran dekorasi (tidak menutupi teks)
+        var glow = ctx.createRadialGradient(W - 110, 80, 10, W - 110, 80, 460);
+        glow.addColorStop(0, "rgba(255,209,102,0.40)");
+        glow.addColorStop(1, "rgba(255,209,102,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(255,255,255,0.09)";
+        ctx.lineWidth = 44;
+        ctx.beginPath(); ctx.arc(46, H - 70, 150, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 28;
+        ctx.beginPath(); ctx.arc(W - 30, H - 230, 105, 0, Math.PI * 2); ctx.stroke();
+
+        // Bingkai kartu
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 3;
+        rrPath(ctx, 36, 36, W - 72, H - 72, 42);
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+
+        // Chip mata kuliah
+        ctx.font = "700 30px " + F;
+        var chipText = "AKUNTANSI";
+        var chipW = ctx.measureText(chipText).width + 68;
+        ctx.fillStyle = "rgba(255,255,255,0.16)";
+        rrPath(ctx, (W - chipW) / 2, 92, chipW, 60, 30);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(chipText, W / 2, 133);
+
+        // Judul
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 82px " + F;
+        ctx.fillText("ECONOMICS QUIZ", W / 2, 258);
+        ctx.fillStyle = "#ffd166";
+        ctx.font = "600 34px " + F;
+        ctx.fillText("Pemakai Informasi Akuntansi", W / 2, 312);
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        rrPath(ctx, W / 2 - 60, 340, 120, 6, 3);
+        ctx.fill();
+
+        // Cincin nilai
+        var cx = W / 2, cy = 545, rad = 148;
+        ctx.lineWidth = 27;
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (p.persentase / 100));
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 96px " + F;
+        ctx.fillText(p.persentase + "%", cx, cy + 22);
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.font = "700 27px " + F;
+        ctx.fillText("N I L A I", cx, cy + 66);
+
+        // Skor akhir
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 62px " + F;
+        ctx.fillText(p.skor.toLocaleString("id-ID") + " / " + (TOTAL_Q * POINTS_PER_Q).toLocaleString("id-ID"), cx, 792);
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.font = "700 25px " + F;
+        ctx.fillText("S K O R   A K H I R", cx, 830);
+
+        // Nama + identitas
+        ctx.fillStyle = "#ffffff";
+        fitFont(ctx, p.nama, "800", 58, W - 220, F);
+        ctx.fillText(p.nama, cx, 916);
+        ctx.fillStyle = "#d9efe1";
+        ctx.font = "600 33px " + F;
+        ctx.fillText(p.kelas + "  •  NIM " + p.nim, cx, 966);
+
+        // Tiga kotak statistik
+        var stats = [
+          { v: String(p.benar), l: "BENAR" },
+          { v: String(p.salah), l: "SALAH" },
+          { v: fmtDur(p.durasi), l: "WAKTU" }
+        ];
+        var bw = 272, bh = 128, gap = 26;
+        var sx = (W - (bw * 3 + gap * 2)) / 2, sy = 1012;
+        stats.forEach(function (s, i) {
+          var x = sx + i * (bw + gap);
+          ctx.fillStyle = "rgba(255,255,255,0.13)";
+          rrPath(ctx, x, sy, bw, bh, 24);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.28)";
+          ctx.lineWidth = 2;
+          rrPath(ctx, x, sy, bw, bh, 24);
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 50px " + F;
+          ctx.fillText(s.v, x + bw / 2, sy + 62);
+          ctx.fillStyle = "#cfe7d8";
+          ctx.font = "700 24px " + F;
+          ctx.fillText(s.l, x + bw / 2, sy + 100);
+        });
+
+        // Lencana predikat
+        ctx.font = "800 30px " + F;
+        var gl = gradeLabel(p.persentase);
+        var gw = ctx.measureText(gl).width + 76;
+        ctx.fillStyle = "#ffd166";
+        rrPath(ctx, (W - gw) / 2, 1184, gw, 58, 29);
+        ctx.fill();
+        ctx.fillStyle = "#4a2f00";
+        ctx.fillText(gl, cx, 1225);
+
+        // Kaki kartu: tanggal + kode
+        ctx.fillStyle = "rgba(255,255,255,0.78)";
+        ctx.font = "600 25px " + F;
+        var tgl = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        ctx.fillText(tgl + (p.pelanggaran ? "  •  " + p.pelanggaran + " pelanggaran tercatat" : ""), cx, 1283);
+        ctx.fillStyle = "rgba(255,255,255,0.55)";
+        ctx.font = "500 22px " + F;
+        ctx.fillText("Kode: " + lastResultCode, cx, 1318);
+        return cv;
+      }
+      function saveCardPNG() {
+        if (!cardCanvas || !lastPayload) return;
+        var name = "kartu-hasil-" + lastPayload.nama.replace(/\s+/g, "-").toLowerCase() + ".png";
+        if (cardCanvas.toBlob) {
+          cardCanvas.toBlob(function (blob) {
+            if (!blob) return;
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          }, "image/png");
+        } else {
+          var a2 = document.createElement("a");
+          a2.href = cardCanvas.toDataURL("image/png");
+          a2.download = name;
+          document.body.appendChild(a2); a2.click(); a2.remove();
+        }
+      }
       $("btn-download").addEventListener("click", function () {
         if (!lastPayload) return;
-        var p = lastPayload;
-        var text = "HASIL — ECONOMICS QUIZ\n\nNama: " + p.nama + "\nKelas: " + p.kelas + "\nNIM: " + p.nim + "\nSkor: " + p.skor + " / 1500\nBenar: " + p.benar + "\nSalah: " + p.salah + "\nNilai: " + p.persentase + "%\nDurasi: " + fmtDur(p.durasi) + "\nPelanggaran: " + p.pelanggaran + "\n\nKode hasil:\n" + lastResultCode + "\n";
-        var blob = new Blob([text], { type: "text/plain" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "hasil-kuis-" + p.nama.replace(/\s+/g, "-").toLowerCase() + ".txt";
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        var show = function () {
+          cardCanvas = drawResultCard();
+          $("card-preview-img").src = cardCanvas.toDataURL("image/png");
+          $("modal-card").classList.add("show");
+        };
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(show); } else { show(); }
       });
+      $("btn-card-save").addEventListener("click", saveCardPNG);
+      $("btn-card-close").addEventListener("click", function () { $("modal-card").classList.remove("show"); });
+      $("modal-card").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("show"); });
 
       $("btn-open-admin").addEventListener("click", function () {
         showScreen("admin");
@@ -1471,6 +1798,7 @@
       });
       $("input-token").addEventListener("keydown", function (e) { if (e.key === "Enter") $("btn-admin-login").click(); });
       $("btn-refresh").addEventListener("click", loadAdminData);
+      $("btn-export-xls").addEventListener("click", downloadSpreadsheet);
       $("btn-logout").addEventListener("click", function () {
         setToken("");
         adminRows = [];
@@ -1501,7 +1829,11 @@
         showScreen("admin");
       });
       $("btn-detail-close").addEventListener("click", function () { $("modal-detail").classList.remove("show"); });
+      $("btn-detail-delete").addEventListener("click", function () { requestDelete(detailRow); });
       $("modal-detail").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("show"); });
+      $("btn-delete-no").addEventListener("click", closeDeleteModal);
+      $("btn-delete-yes").addEventListener("click", confirmDelete);
+      $("modal-delete").addEventListener("click", function (e) { if (e.target === this) closeDeleteModal(); });
       $("modal-confirm").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("show"); });
 
       document.addEventListener("keydown", function (e) {
