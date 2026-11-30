@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Economics Quiz — Pemakai Informasi Akuntansi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef4f0;
+        --surface: #ffffff;
+        --surface-2: #e3efe7;
+        --ink: #12291e;
+        --ink-soft: #47604f;
+        --line: #c9dccf;
+        --brand: #0e6b45;
+        --brand-dark: #0a4f33;
+        --brand-soft: #d7ecdf;
+        --accent: #e8930c;
+        --accent-soft: #fdeed3;
+        --good: #178a4c;
+        --good-bg: #dcf2e4;
+        --bad: #c93a2e;
+        --bad-bg: #fbe3e0;
+        --gold: #e8930c;
+        --silver: #8fa3a8;
+        --bronze: #b0763a;
+        --shadow: 0 3px 0 var(--line);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1712;
+          --surface: #16241c;
+          --surface-2: #1c2f24;
+          --ink: #eaf4ee;
+          --ink-soft: #a7c2b1;
+          --line: #2c4636;
+          --brand: #35b57e;
+          --brand-dark: #7ed3ab;
+          --brand-soft: #1d3a2b;
+          --accent: #f2a93b;
+          --accent-soft: #3a2c12;
+          --good: #4cc97e;
+          --good-bg: #173d28;
+          --bad: #f0776a;
+          --bad-bg: #47221e;
+          --gold: #f2a93b;
+          --silver: #aebfc4;
+          --bronze: #cf9464;
+          --shadow: 0 3px 0 #060d09;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      button, [role="button"] { min-height: 2.75rem; }
+      .wrap { max-width: 660px; margin: 0 auto; padding: 20px 16px 48px; }
+      .wrap.wide { max-width: 1020px; }
+      section.screen { animation: fadeIn 0.35s ease both; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- Landing ---------- */
+      .hero-band { background: linear-gradient(135deg, var(--brand) 0%, #0a4f33 100%); color: #fff; border-radius: 20px; padding: 22px 18px; margin-bottom: 18px; box-shadow: 0 6px 0 rgba(0,0,0,.12); }
+      .hero-band .topic-chip { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.25); }
+      .topic-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--brand-soft); color: var(--brand-dark);
+        font-weight: 700; font-size: 0.82rem; letter-spacing: 0.02em;
+        padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+      }
+      h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); line-height: 1.12; font-weight: 800; margin: 16px 0 10px; letter-spacing: 0.01em; }
+      .hero-band h1 { color: #fff; margin-top: 12px; }
+      .hero-band h1 .hl { color: #ffd166; }
+      h1 .hl { color: var(--brand); }
+      .lede { color: var(--ink-soft); font-size: 1.02rem; margin: 0 0 22px; max-width: 56ch; }
+      .hero-band .lede { color: #e6f2ea; margin-bottom: 4px; }
+      .hero-art { display: block; width: 100%; max-width: 420px; margin: 14px auto 4px; }
+
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+      .stat-card {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+        padding: 12px 10px; text-align: center; box-shadow: var(--shadow);
+      }
+      .stat-card svg { display: block; margin: 0 auto 4px; }
+      .stat-card b { display: block; font-size: 1.05rem; }
+      .stat-card span { font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; }
+
+      .btn-play {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; border: none; border-radius: var(--radius);
+        background: var(--brand); color: #fff;
+        font-size: 1.15rem; font-weight: 800; padding: 16px 20px;
+        box-shadow: 0 5px 0 var(--brand-dark);
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+      .btn-play:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand-dark); }
+      .btn-play:disabled { opacity: 0.6; cursor: wait; }
+      @media (prefers-color-scheme: dark) { .btn-play { color: #0d1712; box-shadow: 0 5px 0 #060d09; } .btn-play:active { box-shadow: 0 1px 0 #060d09; } }
+      .btn-secondary { width: 100%; margin-top: 10px; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: var(--radius); padding: 13px; font-weight: 800; font-size: 1rem; }
+      .btn-outline { background: var(--surface); border: 2px solid var(--brand); color: var(--brand-dark); border-radius: 12px; padding: 12px; font-weight: 800; width: 100%; }
+      .btn-row { display: grid; gap: 10px; margin-top: 10px; }
+      @media (min-width: 520px) { .btn-row { grid-template-columns: 1fr 1fr; } }
+      .back-link { background: none; border: none; color: var(--brand); font-weight: 800; padding: 8px 0; text-align: left; }
+
+      .howto { margin-top: 26px; }
+      .howto h2, .materi h2 { font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; }
+      .howto ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .howto li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 0.93rem; }
+      .howto li svg { flex: none; margin-top: 2px; }
+
+      .materi { margin-top: 26px; }
+      .party-grid { display: grid; gap: 12px; }
+      @media (min-width: 560px) { .party-grid { grid-template-columns: 1fr 1fr; } }
+      .party-card { border-radius: var(--radius); padding: 16px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+      .party-card h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+      .party-card p { margin: 0 0 10px; font-size: 0.86rem; color: var(--ink-soft); }
+      .party-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .party-card li { font-size: 0.9rem; }
+      .party-card li b { display: block; }
+      .party-card li span { color: var(--ink-soft); font-size: 0.85rem; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .dot-in { background: var(--brand); }
+      .dot-ex { background: var(--accent); }
+
+      /* ---------- Form identitas ---------- */
+      .form-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; padding: 22px 18px; box-shadow: var(--shadow); }
+      .form-card h1 { font-size: 1.55rem; margin: 0 0 6px; }
+      .form-card .sub { color: var(--ink-soft); margin: 0 0 18px; font-size: 0.95rem; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-weight: 800; font-size: 0.88rem; margin-bottom: 6px; }
+      .field input {
+        width: 100%; padding: 13px 14px; border: 2px solid var(--line); border-radius: 12px;
+        font: inherit; font-size: 1rem; background: var(--surface); color: var(--ink); min-height: 52px;
+      }
+      .field input:focus { outline: none; border-color: var(--brand); }
+      .form-error { display: none; background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; }
+      .form-error.show { display: block; }
+      .secure-note { display: flex; gap: 10px; background: var(--accent-soft); border-radius: 12px; padding: 12px; font-size: 0.88rem; margin-top: 16px; line-height: 1.45; }
+
+      /* ---------- Game ---------- */
+      .hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+      .hud-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; font-weight: 800; font-size: 0.9rem;
+      }
+      .hud-pill.player-pill { background: var(--brand-soft); color: var(--brand-dark); }
+      .hud-pill.time { margin-left: auto; color: var(--brand-dark); }
+      .cheat-banner { display: none; background: #fff3cd; border: 2px solid #e8930c; color: #7a4a00; border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; }
+      .cheat-banner.show { display: block; }
+      @media (prefers-color-scheme: dark) { .cheat-banner { background: #3a2c12; color: #f2c66d; } }
+
+      .progress-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+      .progress-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+      .progress-fill { height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.35s ease; width: 0%; }
+
+      .q-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 18px; margin-top: 14px; position: relative; }
+      .q-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+      .tag { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+      .tag-level { background: var(--surface-2); color: var(--ink-soft); }
+      .tag-cat-in { background: var(--brand-soft); color: var(--brand-dark); }
+      .tag-cat-ex { background: var(--accent-soft); color: #9a6206; }
+      @media (prefers-color-scheme: dark) { .tag-cat-ex { color: var(--accent); } }
+      .tag-cat-mix { background: var(--surface-2); color: var(--ink-soft); }
+      .q-text { font-size: 1.18rem; font-weight: 700; line-height: 1.45; margin: 0; }
+      .q-text .scenario { display: block; font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
+
+      .options { display: grid; gap: 10px; margin-top: 18px; }
+      .opt {
+        display: flex; align-items: center; gap: 12px; text-align: left;
+        background: var(--surface); border: 2px solid var(--line); border-radius: 14px;
+        padding: 13px 14px; font-size: 1rem; font-weight: 600; color: var(--ink);
+        transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+        min-height: 56px; width: 100%;
+      }
+      .opt:hover { border-color: var(--brand); }
+      .opt:active { transform: scale(0.99); }
+      .opt .letter {
+        flex: none; width: 32px; height: 32px; border-radius: 9px;
+        background: var(--surface-2); color: var(--ink-soft);
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem;
+      }
+      .opt.selected { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 2px var(--brand) inset; }
+      .opt.selected .letter { background: var(--brand); color: #fff; }
+      .no-select { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+      .nav-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+      .btn-nav { border-radius: 12px; padding: 13px; font-weight: 800; font-size: 1rem; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+      .btn-nav:disabled { opacity: 0.45; cursor: default; }
+      .btn-nav.primary { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 0 var(--brand-dark); }
+      @media (prefers-color-scheme: dark) { .btn-nav.primary { color: #0d1712; } }
+      .btn-finish { width: 100%; margin-top: 10px; border: none; border-radius: 12px; background: var(--accent); color: #3a2400; font-weight: 800; font-size: 1rem; padding: 14px; box-shadow: 0 4px 0 #9a6206; }
+      .btn-finish:active { transform: translateY(3px); box-shadow: 0 1px 0 #9a6206; }
+
+      .nav-grid-wrap { margin-top: 18px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+      .nav-grid-wrap h3 { margin: 0 0 4px; font-size: 0.92rem; font-weight: 800; }
+      .nav-grid-wrap p { margin: 0 0 10px; font-size: 0.82rem; color: var(--ink-soft); }
+      .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .nav-dot {
+        border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 10px; font-weight: 800; font-size: 0.95rem; min-height: 44px; padding: 0;
+      }
+      .nav-dot.answered { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-dark); }
+      .nav-dot.current { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+      /* ---------- Result ---------- */
+      .result-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 26px 20px; text-align: center; margin-top: 8px; }
+      .result-card h2 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 800; }
+      .result-card .rank { color: var(--brand); font-weight: 700; font-size: 0.98rem; margin: 10px 0 0; }
+      .ring-wrap { position: relative; width: 168px; height: 168px; margin: 14px auto 4px; }
+      .ring-wrap svg { transform: rotate(-90deg); display: block; }
+      .ring-bg { stroke: var(--surface-2); }
+      .ring-fg { stroke: var(--brand); stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+      .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .ring-center b { font-size: 2rem; line-height: 1; }
+      .ring-center span { font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.05em; }
+      .final-score { font-size: 2.4rem; font-weight: 800; line-height: 1; margin: 8px 0 2px; }
+      .final-label { color: var(--ink-soft); font-size: 0.85rem; font-weight: 700; margin: 0 0 18px; }
+      .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+      .result-stats .stat-card b { font-size: 1.2rem; }
+      .send-status { border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 0.92rem; margin: 0 0 14px; display: none; }
+      .send-status.show { display: block; }
+      .send-status.ok { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .send-status.pending { background: var(--accent-soft); color: #9a6206; border: 1.5px solid var(--accent); }
+      @media (prefers-color-scheme: dark) { .send-status.pending { color: var(--accent); } }
+      .send-status.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .code-box { background: var(--surface-2); border: 1.5px dashed var(--brand); border-radius: 12px; padding: 12px; text-align: left; margin: 16px 0; word-break: break-all; }
+      .code-box b { display: block; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+      .code-box code { font-size: 0.78rem; line-height: 1.5; }
+      .review { margin-top: 26px; text-align: left; }
+      .review h2 { font-size: 1.05rem; font-weight: 800; margin: 0 0 12px; text-align: left; }
+      .review-item { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+      .review-item .rq { font-weight: 700; margin: 0 0 6px; font-size: 0.97rem; }
+      .review-item .ra { margin: 0; font-size: 0.9rem; }
+      .review-item .ra .yours-wrong { color: var(--bad); font-weight: 700; }
+      .review-item .ra .right { color: var(--good); font-weight: 700; }
+      .review-item .rex { margin: 6px 0 0; font-size: 0.87rem; color: var(--ink-soft); }
+
+      /* ---------- Admin ---------- */
+      .admin-head h1 { font-size: 1.7rem; margin: 4px 0 6px; }
+      .admin-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+      @media (min-width: 720px) { .admin-stats { grid-template-columns: repeat(5, 1fr); } }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+      .toolbar .btn-nav, .toolbar .btn-outline { width: auto; flex: 1 1 auto; margin-top: 0; }
+      .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .search-row input[type="search"] { flex: 1 1 220px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; font: inherit; background: var(--surface); color: var(--ink); min-height: 48px; }
+      .search-row input[type="search"]:focus { outline: none; border-color: var(--brand); }
+      .search-row label.chk { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+      .table-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+      table.results { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+      table.results th { text-align: left; background: var(--surface-2); color: var(--ink-soft); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 12px 14px; }
+      table.results td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+      table.results td.num, table.results th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .badge { display: inline-block; font-weight: 800; font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; background: var(--good-bg); color: var(--good); }
+      .badge.warn { background: var(--accent-soft); color: #9a6206; }
+      @media (prefers-color-scheme: dark) { .badge.warn { color: var(--accent); } }
+      .badge.bad { background: var(--bad-bg); color: var(--bad); }
+      .btn-detail { background: var(--brand-soft); color: var(--brand-dark); border: 1.5px solid var(--brand); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 0.85rem; min-height: 40px; white-space: nowrap; }
+      .empty-state { padding: 34px 18px; text-align: center; color: var(--ink-soft); }
+      .empty-state b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
+      .admin-msg { font-weight: 700; min-height: 1.3em; margin: 8px 0; }
+      .admin-msg.err { color: var(--bad); }
+      .admin-msg.ok { color: var(--good); }
+      @media (max-width: 640px) {
+        table.results thead { display: none; }
+        table.results, table.results tbody, table.results tr, table.results td { display: block; width: 100%; }
+        table.results tr { border-top: 1.5px solid var(--line); padding: 8px 0; }
+        table.results tr:first-child { border-top: none; }
+        table.results td { border-top: none; padding: 5px 14px; display: flex; justify-content: space-between; gap: 14px; }
+        table.results td::before { content: attr(data-label); font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); padding-top: 2px; }
+        table.results td.num { text-align: right; }
+      }
+
+      /* ---------- Leaderboard & podium ---------- */
+      .board-head { text-align: center; margin-bottom: 8px; }
+      .board-head h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 6px 0 4px; }
+      .board-head p { color: var(--ink-soft); margin: 0; }
+      .podium { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin: 30px auto 8px; max-width: 640px; }
+      .pod { flex: 1; text-align: center; opacity: 0; transform: translateY(26px) scale(0.96); }
+      .pod.revealed { opacity: 1; transform: none; transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1); }
+      .pod .avatar {
+        width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 1.25rem; color: #fff; background: var(--brand);
+        border: 3px solid var(--surface); box-shadow: var(--shadow);
+      }
+      .pod.first .avatar { width: 76px; height: 76px; font-size: 1.6rem; background: var(--gold); color: #3a2400; }
+      .pod.second .avatar { background: var(--silver); color: #20303a; }
+      .pod.third .avatar { background: var(--bronze); }
+      .pod .pname { font-weight: 800; font-size: 0.98rem; line-height: 1.3; }
+      .pod.first .pname { font-size: 1.12rem; }
+      .pod .pmeta { color: var(--ink-soft); font-size: 0.8rem; font-weight: 600; }
+      .pod .pscore { font-weight: 800; font-size: 1.05rem; margin-top: 2px; }
+      .pod.first .pscore { color: var(--gold); font-size: 1.3rem; }
+      .pod .crown { font-size: 1.5rem; line-height: 1; }
+      .pod-bar { margin-top: 10px; border-radius: 12px 12px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px; font-weight: 800; font-size: 1.5rem; color: #fff; }
+      .pod.first .pod-bar { height: 118px; background: linear-gradient(180deg, var(--gold), #c47606); }
+      .pod.second .pod-bar { height: 86px; background: linear-gradient(180deg, var(--silver), #6e828a); }
+      .pod.third .pod-bar { height: 64px; background: linear-gradient(180deg, var(--bronze), #8a5a2a); }
+      .pod.first.revealed .avatar { animation: championPulse 1.6s ease infinite; }
+      @keyframes championPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,147,12,0.45); } 50% { box-shadow: 0 0 0 14px rgba(232,147,12,0); } }
+      .rank-list { max-width: 640px; margin: 18px auto 0; display: grid; gap: 8px; }
+      .rank-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; box-shadow: var(--shadow); }
+      .rank-row .rno { flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+      .rank-row .rname { font-weight: 800; }
+      .rank-row .rmeta { color: var(--ink-soft); font-size: 0.82rem; font-weight: 600; }
+      .rank-row .rscore { margin-left: auto; font-weight: 800; font-size: 1.02rem; }
+      .countdown-overlay {
+        position: fixed; inset: 0; z-index: 90; display: none;
+        align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+        background: radial-gradient(circle at 50% 40%, #14532d 0%, #0a2e1f 70%);
+        color: #fff; text-align: center; padding: 20px;
+      }
+      .countdown-overlay.show { display: flex; }
+      .countdown-overlay .cd-title { font-weight: 800; letter-spacing: 0.14em; font-size: clamp(1rem, 3.5vw, 1.4rem); color: #ffd166; text-transform: uppercase; }
+      .countdown-overlay .cd-num { font-size: clamp(6rem, 26vw, 11rem); font-weight: 800; line-height: 1; }
+      .countdown-overlay .cd-num.pop { animation: cdPop 0.9s ease both; }
+      @keyframes cdPop { 0% { transform: scale(1.6); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(0.94); opacity: 0.4; } }
+
+      /* ---------- Modal ---------- */
+      .modal-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(8, 20, 13, 0.55); display: none; align-items: flex-end; justify-content: center; padding: 0; }
+      .modal-overlay.show { display: flex; }
+      .modal {
+        background: var(--surface); color: var(--ink); width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto;
+        border-radius: 20px 20px 0 0; padding: 22px 18px 26px; animation: slideUp 0.28s ease both;
+      }
+      @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 18px; } .modal { border-radius: 20px; } }
+      @keyframes slideUp { from { transform: translateY(26px); opacity: 0; } to { transform: none; opacity: 1; } }
+      .modal h2 { margin: 0 0 8px; font-size: 1.25rem; }
+      .modal p { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.94rem; }
+      .detail-head { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.94rem; }
+      .detail-head b { font-size: 1.05rem; }
+      .detail-item { border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; font-size: 0.9rem; }
+      .detail-item .dq { font-weight: 700; margin: 0 0 4px; }
+      .detail-item .da { margin: 0; }
+      .detail-item.ok { border-color: var(--good); background: var(--good-bg); }
+      .detail-item.no { border-color: var(--bad); background: var(--bad-bg); }
+
+      .hidden { display: none !important; }
+      #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 95; }
+      .confetti-piece { position: absolute; top: -14px; border-radius: 3px; animation: fall linear forwards; }
+      @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+      @media (max-width: 480px) {
+        .wrap { padding: 14px 12px 40px; }
+        .opt { min-height: 62px; font-size: 0.98rem; padding: 14px; }
+        .q-card { padding: 18px 14px; }
+        .btn-play { font-size: 1.05rem; padding: 17px 14px; }
+        .stat-row { gap: 8px; }
+        .pod .pname { font-size: 0.86rem; }
+        .pod.first .pname { font-size: 0.98rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        section.screen, .modal, .countdown-overlay .cd-num.pop, .pod.first.revealed .avatar { animation: none; }
+        .confetti-piece { animation: none; }
+        .opt, .btn-play, .progress-fill, .ring-fg, .pod { transition: none; }
+        .pod { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="page-wrap">
+
+      <!-- ================= LANDING ================= -->
+      <section id="screen-start" class="screen">
+        <div class="hero-band">
+          <span class="topic-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Ekonomi SMA &bull; Materi Akuntansi
+          </span>
+          <h1>ECONOMICS <span class="hl">QUIZ</span></h1>
+          <p class="lede">Kuis interaktif untuk menguji pemahamanmu tentang <b>pemakaian informasi akuntansi</b> — siapa saja pihak <b>internal</b> dan <b>eksternal</b> yang memakainya, dan apa kepentingan masing-masing. Isi identitas, jawab 15 soal, dan lihat nilaimu langsung di akhir!</p>
+          <svg class="hero-art" viewBox="0 0 420 150" fill="none" aria-hidden="true">
+            <rect x="30" y="96" width="34" height="38" rx="5" fill="#ffd166" opacity="0.85"/>
+            <rect x="78" y="76" width="34" height="58" rx="5" fill="#ffffff" opacity="0.55"/>
+            <rect x="126" y="52" width="34" height="82" rx="5" fill="#ffd166"/>
+            <rect x="174" y="30" width="34" height="104" rx="5" fill="#ffffff" opacity="0.85"/>
+            <polyline points="34,84 88,62 140,44 196,20 268,30" stroke="#ffd166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="268" cy="30" r="7" fill="#ffd166"/>
+            <circle cx="330" cy="52" r="30" fill="#ffd166"/>
+            <circle cx="330" cy="52" r="22" fill="none" stroke="#0a4f33" stroke-width="3" opacity="0.35"/>
+            <text x="330" y="61" text-anchor="middle" font-size="26" font-weight="800" fill="#0a4f33" font-family="inherit">Rp</text>
+            <path d="M250 118 h140" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+            <path d="M250 132 h104" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
+          </svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-card">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <b>15 Pertanyaan</b><span>pilihan ganda A–D</span>
+          </div>
+          <div class="stat-card">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <b>100 Poin</b><span>per jawaban benar</span>
+          </div>
+          <div class="stat-card">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <b>Skor Langsung</b><span>hasil &amp; pembahasan</span>
+          </div>
+        </div>
+
+        <button class="btn-play" id="btn-to-identity" type="button">
+          MULAI KUIS
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn-secondary" id="btn-open-admin" type="button">Panel Admin / Presenter</button>
+
+        <div class="howto">
+          <h2>Cara Mengikuti Kuis</h2>
+          <ul>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span><b>Isi identitas dulu:</b> nama lengkap, kelas, dan NIM — ketiganya wajib diisi.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span><b>Jawab 15 soal pilihan ganda.</b> Kamu bisa berpindah soal dengan tombol Sebelumnya/Berikutnya atau peta nomor soal, dan mengubah jawaban sebelum selesai.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span><b>Tetap di halaman kuis selama mengerjakan.</b> Pindah tab/aplikasi tercatat sebagai pelanggaran di hasilmu. Soal dan urutan jawaban diacak untuk setiap peserta.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span><b>Selesai? Nilaimu langsung tampil</b> dan hasilmu terkirim otomatis ke daftar hasil guru/presenter.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="materi">
+          <h2>Sekilas Materi</h2>
+          <div class="party-grid">
+            <div class="party-card">
+              <h3><span class="dot dot-in"></span>Pihak Internal</h3>
+              <p>Pihak di dalam perusahaan yang terlibat langsung dalam pengelolaan usaha.</p>
+              <ul>
+                <li><b>Pemilik</b><span>Mengetahui laba/rugi dan perkembangan usaha yang dimilikinya.</span></li>
+                <li><b>Manajer</b><span>Mengambil keputusan, merencanakan, dan mengevaluasi kinerja.</span></li>
+                <li><b>Karyawan</b><span>Menilai kemampuan perusahaan membayar gaji dan menjamin pekerjaannya.</span></li>
+              </ul>
+            </div>
+            <div class="party-card">
+              <h3><span class="dot dot-ex"></span>Pihak Eksternal</h3>
+              <p>Pihak di luar perusahaan yang berkepentingan, tetapi tidak mengelola usaha.</p>
+              <ul>
+                <li><b>Investor</b><span>Menilai prospek keuntungan sebelum menanamkan modal.</span></li>
+                <li><b>Kreditor (bank)</b><span>Menilai kemampuan perusahaan membayar utang sebelum memberi pinjaman.</span></li>
+                <li><b>Pemerintah</b><span>Menetapkan pajak dan mengawasi kepatuhan perusahaan.</span></li>
+                <li><b>Pelanggan</b><span>Memastikan perusahaan terus beroperasi agar pasokan terjamin.</span></li>
+                <li><b>Pemasok</b><span>Menilai apakah piutangnya akan dibayar tepat waktu.</span></li>
+                <li><b>Masyarakat</b><span>Menilai kontribusi perusahaan, misalnya lapangan kerja.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= IDENTITAS ================= -->
+      <section id="screen-identity" class="screen hidden">
+        <button class="back-link" id="btn-back-start" type="button">&larr; Kembali</button>
+        <div class="form-card">
+          <h1>Identitas Peserta</h1>
+          <p class="sub">Isi data berikut sebelum mulai. Identitas ini yang akan tercatat di hasil kuis dan papan peringkat.</p>
+          <div class="form-error" id="identity-error"></div>
+          <div class="field"><label for="input-name">Nama Lengkap *</label><input id="input-name" type="text" autocomplete="name" maxlength="60" placeholder="Contoh: Siti Rahmawati" /></div>
+          <div class="field"><label for="input-class">Kelas *</label><input id="input-class" type="text" maxlength="30" placeholder="Contoh: XII IPS 1" /></div>
+          <div class="field"><label for="input-nim">NIM *</label><input id="input-nim" type="text" inputmode="numeric" maxlength="30" placeholder="Contoh: 232520069" /></div>
+          <button class="btn-play" id="btn-start" type="button">Lanjutkan</button>
+          <div class="secure-note"><span aria-hidden="true">🛡️</span><span>Selama kuis berlangsung, tetaplah di halaman ini. Meninggalkan tab/aplikasi tercatat sebagai pelanggaran, dan soal serta urutan jawaban diacak berbeda untuk setiap peserta.</span></div>
+        </div>
+      </section>
+
+      <!-- ================= KUIS ================= -->
+      <section id="screen-game" class="screen hidden no-select">
+        <div class="cheat-banner" id="cheat-banner" role="alert"></div>
+        <div class="hud">
+          <span class="hud-pill player-pill" id="hud-player">Peserta</span>
+          <span class="hud-pill time" id="hud-time">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="elapsed-val">00:00</span>
+          </span>
+        </div>
+
+        <div class="progress-meta">
+          <span id="q-counter">Soal 1 dari 15</span>
+          <span id="q-answered-count">Terjawab: 0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="q-card">
+          <div class="q-tags">
+            <span class="tag tag-level" id="q-level">Babak 1 &bull; Mudah</span>
+            <span class="tag tag-cat-mix" id="q-cat">Konsep Dasar</span>
+          </div>
+          <p class="q-text" id="q-text"></p>
+          <div class="options" id="options"></div>
+          <div class="nav-btns">
+            <button class="btn-nav" id="btn-prev" type="button">&larr; Sebelumnya</button>
+            <button class="btn-nav primary" id="btn-next" type="button">Selanjutnya &rarr;</button>
+          </div>
+          <button class="btn-finish" id="btn-finish" type="button">Selesai &amp; Kirim Jawaban</button>
+        </div>
+
+        <div class="nav-grid-wrap">
+          <h3>Peta Soal</h3>
+          <p>Ketuk nomor untuk melompat ke soal itu. Nomor hijau berarti sudah dijawab.</p>
+          <div class="nav-grid" id="nav-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= HASIL PESERTA ================= -->
+      <section id="screen-result" class="screen hidden">
+        <div class="result-card">
+          <h2 id="result-heading">Kuis Selesai!</h2>
+          <p id="result-player" style="font-weight:800;margin:2px 0 0"></p>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg width="168" height="168" viewBox="0 0 168 168">
+              <circle class="ring-bg" cx="84" cy="84" r="72" fill="none" stroke-width="13"/>
+              <circle class="ring-fg" id="ring-fg" cx="84" cy="84" r="72" fill="none" stroke-width="13"/>
+            </svg>
+            <div class="ring-center"><b id="ring-pct">0%</b><span>NILAI</span></div>
+          </div>
+          <p class="final-score" id="result-score">0</p>
+          <p class="final-label">SKOR AKHIR (MAKS 1500)</p>
+          <div class="result-stats">
+            <div class="stat-card"><b id="rs-correct">0</b><span>Jawaban benar</span></div>
+            <div class="stat-card"><b id="rs-wrong">0</b><span>Jawaban salah</span></div>
+            <div class="stat-card"><b id="rs-time">0:00</b><span>Waktu pengerjaan</span></div>
+          </div>
+          <p class="rank" id="result-rank"></p>
+          <div class="send-status" id="send-status" role="status"></div>
+          <button class="btn-outline hidden" id="btn-retry-send" type="button" style="margin-bottom:12px">Kirim Ulang Hasil</button>
+          <div class="code-box"><b>Kode Hasil</b><code id="result-code">—</code><p style="margin:8px 0 0;font-size:.85rem;color:var(--ink-soft)">Simpan atau screenshot kode ini sebagai bukti hasilmu bila guru memintanya.</p></div>
+          <div class="btn-row">
+            <button class="btn-outline" id="btn-copy-code" type="button">Salin Kode Hasil</button>
+            <button class="btn-outline" id="btn-download" type="button">Unduh Kartu Hasil</button>
+          </div>
+          <p id="copy-msg" style="font-weight:700;color:var(--good);min-height:1.2em;margin:8px 0 0"></p>
+          <button class="btn-play" id="btn-again" type="button" style="margin-top:10px">Main Lagi</button>
+        </div>
+
+        <div class="review">
+          <h2>Pembahasan Jawabanmu</h2>
+          <div id="review-list"></div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN ================= -->
+      <section id="screen-admin" class="screen hidden">
+        <button class="back-link" id="btn-back-home" type="button">&larr; Kembali ke halaman awal</button>
+        <div class="admin-head">
+          <h1>Dashboard Admin / Presenter</h1>
+          <p class="lede" style="margin-bottom:0">Pantau seluruh peserta, nilai, dan detail jawaban dari data terpusat (Google Sheets).</p>
+        </div>
+
+        <div class="form-card" id="admin-login">
+          <h1 style="font-size:1.3rem">Masuk Admin</h1>
+          <p class="sub">Masukkan token admin untuk membuka data hasil. Token hanya tersimpan di browser ini.</p>
+          <div class="form-error" id="admin-error"></div>
+          <div class="field"><label for="input-token">Token Admin</label><input id="input-token" type="password" autocomplete="off" placeholder="Ketik token admin" /></div>
+          <button class="btn-play" id="btn-admin-login" type="button">Buka Dashboard</button>
+        </div>
+
+        <div id="admin-panel" class="hidden">
+          <div class="admin-stats">
+            <div class="stat-card"><b id="adm-total">0</b><span>Total peserta</span></div>
+            <div class="stat-card"><b id="adm-done">0</b><span>Sudah selesai</span></div>
+            <div class="stat-card"><b id="adm-pending">0</b><span>Belum selesai</span></div>
+            <div class="stat-card"><b id="adm-top">0</b><span>Nilai tertinggi</span></div>
+            <div class="stat-card"><b id="adm-avg">0</b><span>Rata-rata skor</span></div>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn-nav primary" id="btn-refresh" type="button">↻ Refresh Data</button>
+            <button class="btn-nav" id="btn-toggle-results" type="button">Sembunyikan Hasil</button>
+            <button class="btn-nav" id="btn-show-board" type="button">🏆 Tampilkan Leaderboard</button>
+            <button class="btn-nav" id="btn-logout" type="button">Ganti Token</button>
+          </div>
+          <p class="admin-msg" id="admin-msg" role="status"></p>
+
+          <div id="admin-results-zone">
+            <div class="search-row">
+              <input type="search" id="admin-search" placeholder="Cari nama atau NIM…" aria-label="Cari nama atau NIM" />
+              <label class="chk"><input type="checkbox" id="admin-sort" checked /> Urutkan skor tertinggi</label>
+            </div>
+            <div class="table-card">
+              <table class="results">
+                <thead>
+                  <tr><th>No</th><th>Nama Lengkap</th><th>Kelas</th><th>NIM</th><th class="num">Skor</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="admin-tbody"></tbody>
+              </table>
+              <div class="empty-state hidden" id="admin-empty">
+                <b>Belum ada hasil masuk</b>
+                Daftar akan terisi otomatis begitu ada peserta yang menyelesaikan kuis. Tekan Refresh Data untuk memeriksa lagi.
+              </div>
+              <div class="empty-state hidden" id="admin-nomatch">
+                <b>Tidak ditemukan</b>
+                Tidak ada peserta yang cocok dengan kata pencarian itu.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LEADERBOARD ================= -->
+      <section id="screen-board" class="screen hidden">
+        <div class="board-head">
+          <span class="topic-chip">🏆 Papan Peringkat</span>
+          <h1>HASIL KUIS EKONOMI</h1>
+          <p>Pengumuman pemenang — diurutkan dari skor tertinggi, waktu tercepat menjadi penentu bila skor sama.</p>
+        </div>
+        <div class="podium" id="podium"></div>
+        <div class="rank-list hidden" id="rank-list"></div>
+        <div class="empty-state hidden" id="board-empty" style="background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);margin-top:20px">
+          <b>Belum ada peserta yang selesai</b>
+          Leaderboard akan tampil setelah ada hasil yang masuk.
+        </div>
+        <div class="toolbar" style="max-width:640px;margin:22px auto 0">
+          <button class="btn-nav primary" id="btn-announce" type="button">🎉 Mulai Pengumuman</button>
+          <button class="btn-nav" id="btn-show-all-ranks" type="button">Tampilkan Semua Peringkat</button>
+          <button class="btn-nav" id="btn-board-back" type="button">Kembali ke Dashboard</button>
+          <button class="btn-nav" id="btn-board-close" type="button">Tutup Tampilan Leaderboard</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Countdown overlay -->
+    <div class="countdown-overlay" id="countdown-overlay" aria-hidden="true">
+      <div class="cd-title">Hasil Kuis Ekonomi</div>
+      <div class="cd-num" id="cd-num">3</div>
+      <div style="font-weight:700;opacity:.85">Pengumuman pemenang dimulai…</div>
+    </div>
+
+    <!-- Modal konfirmasi selesai -->
+    <div class="modal-overlay" id="modal-confirm">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">Akhiri Kuis Sekarang?</h2>
+        <p id="confirm-text"></p>
+        <div class="btn-row">
+          <button class="btn-outline" id="btn-confirm-no" type="button">Kembali Mengerjakan</button>
+          <button class="btn-play" id="btn-confirm-yes" type="button" style="margin-top:0">Ya, Selesaikan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal detail jawaban -->
+    <div class="modal-overlay" id="modal-detail">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <h2 id="detail-title">Detail Jawaban Peserta</h2>
+        <div class="detail-head" id="detail-head"></div>
+        <div id="detail-list"></div>
+        <button class="btn-play" id="btn-detail-close" type="button" style="margin-top:12px">Tutup</button>
+      </div>
+    </div>
+
+    <div id="confetti" aria-hidden="true"></div>
+
+    <script>
+      // ================= KONFIGURASI INTEGRASI GOOGLE SHEETS =================
+      var API_URL = "https://script.google.com/macros/s/AKfycbwgJZVDdeZh1yEhbIQY19d3UPcp7opg0DzKxdixnWlGodd_zltyVnhtYwkmdvZN1zkz/exec";
+      var TOKEN_KEY = "kes_admin_token";
+
+      // ================= BANK SOAL (tidak diubah isinya) =================
+      var QUESTIONS = [
+        // ---------- Babak 1: Mudah ----------
+        { level: 1, cat: "in", q: "Manakah yang termasuk pihak internal pemakai informasi akuntansi?",
+          options: ["Manajer perusahaan", "Bank pemberi pinjaman", "Kantor pajak", "Investor saham"],
+          answer: 0,
+          explain: "Pihak internal adalah pihak di dalam perusahaan: pemilik, manajer, dan karyawan. Bank, kantor pajak (pemerintah), dan investor berada di luar perusahaan." },
+        { level: 1, cat: "mix", q: "Pihak eksternal adalah pihak yang menggunakan informasi akuntansi dan …",
+          options: ["bekerja menyusun laporan keuangan", "berada di luar perusahaan dan tidak terlibat langsung dalam pengelolaannya", "memiliki seluruh saham perusahaan", "mengambil keputusan operasional harian"],
+          answer: 1,
+          explain: "Pihak eksternal berada di luar perusahaan. Mereka memakai laporan keuangan untuk kepentingannya sendiri, bukan untuk mengelola perusahaan sehari-hari." },
+        { level: 1, cat: "in", q: "Pemilik perusahaan termasuk kelompok pemakai informasi akuntansi …",
+          options: ["eksternal", "pemerintah", "internal", "kreditor"],
+          answer: 2,
+          explain: "Pemilik adalah pihak internal karena modalnya tertanam di dalam perusahaan dan ia berkepentingan langsung atas hasil usaha, meskipun pengelolaan harian diserahkan kepada manajer." },
+        { level: 1, cat: "in", q: "Siapa yang memakai informasi akuntansi untuk mengambil keputusan dan mengevaluasi kinerja perusahaan?",
+          options: ["Pelanggan", "Masyarakat", "Pemasok", "Manajer"],
+          answer: 3,
+          explain: "Manajer adalah pihak internal yang memakai informasi akuntansi untuk merencanakan, mengendalikan, mengevaluasi kinerja, dan mengambil keputusan." },
+        { level: 1, cat: "ex", q: "Sebuah bank yang akan memberikan pinjaman kepada perusahaan termasuk pihak …",
+          options: ["internal", "eksternal", "karyawan", "manajer"],
+          answer: 1,
+          explain: "Bank adalah kreditor, pihak eksternal. Bank tidak mengelola perusahaan, tetapi berkepentingan atas kemampuan perusahaan mengembalikan pinjamannya." },
+        { level: 1, cat: "in", q: "Karyawan digolongkan sebagai pihak internal karena …",
+          options: ["karyawan bekerja di dalam perusahaan dan berkepentingan langsung atas kelangsungan pekerjaannya", "karyawan memiliki saham mayoritas perusahaan", "karyawan bertugas memeriksa pajak perusahaan", "karyawan memberikan pinjaman kepada perusahaan"],
+          answer: 0,
+          explain: "Karyawan berada di dalam perusahaan. Dari informasi akuntansi, karyawan menilai apakah perusahaan mampu membayar gaji dan menjamin masa depan pekerjaannya." },
+        { level: 1, cat: "ex", q: "Investor membaca laporan laba rugi terutama untuk menilai …",
+          options: ["besar gaji karyawan", "jadwal produksi perusahaan", "kemampuan perusahaan menghasilkan keuntungan", "besar pajak yang dibayar negara"],
+          answer: 2,
+          explain: "Investor adalah pihak eksternal yang menanamkan modal. Ia menilai laba dan prospek perusahaan untuk memperkirakan keuntungan (dividen) dari investasinya." },
+        { level: 1, cat: "ex", q: "Salah satu kepentingan pemerintah terhadap informasi akuntansi perusahaan adalah untuk …",
+          options: ["menentukan harga jual produk", "menetapkan besarnya pajak yang harus dibayar perusahaan", "mengatur pembagian tugas karyawan", "menilai kinerja manajer divisi"],
+          answer: 1,
+          explain: "Pemerintah adalah pihak eksternal. Laporan keuangan menjadi dasar penetapan pajak dan pengawasan kepatuhan perusahaan terhadap peraturan." },
+
+        // ---------- Babak 2: Sedang ----------
+        { level: 2, cat: "ex", q: "Sebelum menyetujui kredit, kreditor menganalisis laporan keuangan perusahaan terutama untuk mengetahui …",
+          options: ["kemampuan perusahaan membayar kembali utangnya", "selera pelanggan terhadap produk", "jumlah karyawan yang akan direkrut", "strategi promosi perusahaan"],
+          answer: 0,
+          explain: "Kreditor (misalnya bank) berkepentingan atas risiko kredit: apakah perusahaan mampu melunasi pokok dan bunga pinjaman tepat waktu." },
+        { level: 2, cat: "in", q: "Kepentingan utama karyawan terhadap informasi akuntansi perusahaan tempatnya bekerja adalah …",
+          options: ["menentukan harga saham di bursa", "menetapkan tarif pajak penghasilan", "mengetahui kemampuan perusahaan memberikan gaji, tunjangan, dan jaminan pekerjaan", "memeriksa laporan perusahaan pesaing"],
+          answer: 2,
+          explain: "Bagi karyawan, laporan keuangan menunjukkan kondisi perusahaan: jika perusahaan sehat dan laba, ada peluang kenaikan gaji, bonus, dan keamanan kerja." },
+        { level: 2, cat: "ex", q: "Pemasok (supplier) yang menjual barang secara kredit berkepentingan dengan informasi akuntansi perusahaan pembeli agar …",
+          options: ["bisa ikut menyusun anggaran perusahaan", "yakin piutangnya akan dibayar tepat waktu", "menentukan gaji karyawan perusahaan pembeli", "mengambil alih pengelolaan perusahaan"],
+          answer: 1,
+          explain: "Pemasok adalah pihak eksternal. Ia menilai kesehatan keuangan pembeli untuk memastikan tagihan (piutang dagangnya) benar-benar akan dilunasi." },
+        { level: 2, cat: "ex", q: "Pelanggan menggunakan informasi akuntansi perusahaan untuk …",
+          options: ["memastikan perusahaan tetap beroperasi sehingga pasokan barang atau jasa terjamin", "menetapkan besaran dividen", "menyusun laporan keuangan perusahaan", "menentukan pajak perusahaan"],
+          answer: 0,
+          explain: "Pelanggan berkepentingan atas kelangsungan usaha perusahaan: perusahaan yang sehat keuangan berarti pasokan produk dan layanan purnajual tidak terputus." },
+        { level: 2, cat: "ex", q: "Masyarakat di sekitar perusahaan menggunakan informasi akuntansi untuk menilai …",
+          options: ["rincian biaya produksi per unit", "kontribusi perusahaan bagi lingkungan sekitar, misalnya membuka lapangan kerja", "strategi negosiasi gaji karyawan", "jadwal rapat direksi"],
+          answer: 1,
+          explain: "Masyarakat adalah pihak eksternal. Informasi akuntansi membantu menilai manfaat keberadaan perusahaan bagi perekonomian dan kesejahteraan warga sekitar." },
+        { level: 2, cat: "in", q: "Seorang manajer pemasaran memakai laporan penjualan dan biaya promosi untuk …",
+          options: ["menetapkan pajak perusahaan", "memberi pinjaman ke perusahaan lain", "mengevaluasi kinerja penjualan dan menyusun strategi pemasaran berikutnya", "membeli saham perusahaan"],
+          answer: 2,
+          explain: "Manajer memakai informasi akuntansi sesuai bidangnya: data penjualan dan biaya dipakai untuk menilai kinerja dan mengambil keputusan di divisinya." },
+        { level: 2, cat: "ex", q: "Calon investor membaca laporan keuangan perusahaan sebelum membeli saham dengan tujuan …",
+          options: ["mengatur jadwal produksi", "menilai risiko dan potensi keuntungan dari investasinya", "menentukan besaran gaji direksi", "mengawasi kepatuhan pajak daerah"],
+          answer: 1,
+          explain: "Investor menanggung risiko atas modalnya, jadi ia mempelajari kinerja dan posisi keuangan untuk memperkirakan keuntungan dan risiko sebelum menanamkan modal." },
+        { level: 2, cat: "in", scenario: "Laporan menunjukkan perusahaan merugi tiga tahun berturut-turut.", q: "Pihak internal yang paling berkepentingan memakai informasi ini untuk memperjuangkan kepastian gaji dan masa depan pekerjaannya adalah …",
+          options: ["pemerintah", "masyarakat", "pelanggan", "karyawan"],
+          answer: 3,
+          explain: "Karyawan adalah pihak internal yang mata pencahariannya bergantung pada perusahaan, sehingga kondisi keuangan perusahaan langsung menyangkut gaji dan kelangsungan pekerjaannya." },
+
+        // ---------- Babak 3: Sulit ----------
+        { level: 3, cat: "mix", q: "Perbedaan kebutuhan informasi akuntansi antara pihak internal dan pihak eksternal adalah …",
+          options: ["pihak internal tidak membutuhkan informasi akuntansi sama sekali", "pihak internal butuh informasi rinci dan cepat untuk keputusan sehari-hari, pihak eksternal menerima laporan umum yang dipublikasikan", "pihak eksternal butuh rincian biaya per divisi setiap hari", "keduanya selalu menerima laporan dengan rincian yang sama persis"],
+          answer: 1,
+          explain: "Manajemen (internal) membutuhkan informasi yang detail, khusus, dan tepat waktu. Pihak eksternal umumnya menerima laporan keuangan umum hasil publikasi perusahaan." },
+        { level: 3, cat: "in", scenario: "Ibu Ratna, manajer keuangan, mempelajari laporan arus kas untuk memutuskan apakah perusahaan sanggup membayar utang yang jatuh tempo minggu ini.", q: "Dalam kasus ini Ibu Ratna bertindak sebagai …",
+          options: ["pihak eksternal, yaitu kreditor", "pihak eksternal, yaitu pemerintah", "pihak internal yang memakai informasi untuk pengambilan keputusan", "pihak internal, yaitu pemilik"],
+          answer: 2,
+          explain: "Manajer adalah pihak internal. Salah satu pemakaian utama informasi akuntansi oleh manajer adalah pengambilan keputusan, termasuk keputusan pembayaran utang." },
+        { level: 3, cat: "ex", scenario: "Sebuah bank menolak pengajuan pinjaman PT Sinar karena utang perusahaan sudah jauh lebih besar daripada modalnya.", q: "Tindakan bank tersebut menunjukkan fungsi informasi akuntansi bagi …",
+          options: ["kreditor untuk menilai risiko pemberian kredit", "pemerintah untuk menetapkan pajak", "manajer untuk mengevaluasi karyawan", "pelanggan untuk menjamin pasokan"],
+          answer: 0,
+          explain: "Bank sebagai kreditor memakai laporan keuangan (posisi utang dan modal) untuk menilai risiko: perusahaan yang utangnya terlalu besar berisiko gagal bayar." },
+        { level: 3, cat: "ex", q: "Pemerintah daerah mengumpulkan data keuangan perusahaan-perusahaan di wilayahnya. Selain untuk pajak, data tersebut dipakai pemerintah untuk …",
+          options: ["menyusun statistik dan kebijakan ekonomi daerah", "menentukan gaji karyawan swasta", "mengatur harga pokok produksi", "memilih pemasok bagi perusahaan"],
+          answer: 0,
+          explain: "Pemerintah memakai informasi akuntansi juga sebagai bahan statistik dan perumusan kebijakan ekonomi, misalnya melihat pertumbuhan usaha di daerahnya." },
+        { level: 3, cat: "in", q: "Mengapa laporan untuk pihak internal tidak wajib mengikuti format baku seperti laporan untuk pihak eksternal?",
+          options: ["karena laporan internal tidak perlu akurat", "karena laporan internal disusun menyesuaikan kebutuhan manajemen sendiri", "karena pihak internal tidak pernah membaca laporan", "karena laporan internal bersifat rahasia bagi pemilik"],
+          answer: 1,
+          explain: "Laporan internal (akuntansi manajemen) bentuknya bebas dan disesuaikan dengan kebutuhan pengambilan keputusan manajemen, sedangkan laporan eksternal mengikuti standar akuntansi yang berlaku umum." },
+        { level: 3, cat: "ex", q: "Pihak eksternal yang paling berkepentingan memastikan perusahaan menghitung dan membayar pajaknya dengan benar adalah …",
+          options: ["pelanggan", "pemasok", "pemerintah", "masyarakat"],
+          answer: 2,
+          explain: "Pemerintah, melalui kantor pajak, memakai informasi akuntansi untuk memeriksa kebenaran perhitungan pajak dan kepatuhan perusahaan." },
+        { level: 3, cat: "in", scenario: "Direktur utama membandingkan laporan biaya dan hasil tiap divisi untuk memutuskan divisi mana yang manajernya layak diberi bonus.", q: "Pemakaian informasi akuntansi dalam kasus ini adalah oleh pihak internal untuk …",
+          options: ["penilaian kinerja (evaluasi) manajer divisi", "penetapan pajak perusahaan", "penilaian risiko kredit", "jaminan kelangsungan pasokan"],
+          answer: 0,
+          explain: "Salah satu fungsi informasi akuntansi bagi manajemen adalah mengevaluasi kinerja unit dan orang di bawahnya sebagai dasar penghargaan atau perbaikan." },
+        { level: 3, cat: "mix", q: "Pasangan pihak pemakai dan kepentingannya yang tepat adalah …",
+          options: ["kreditor — menentukan besaran gaji karyawan", "investor — menilai potensi keuntungan dan dividen dari modal yang ditanamkan", "pemerintah — menyusun anggaran produksi perusahaan", "pelanggan — menyusun laporan keuangan perusahaan"],
+          answer: 1,
+          explain: "Investor menanamkan modal dengan harapan memperoleh keuntungan dan dividen, sehingga ia menilai kinerja serta prospek perusahaan dari laporan keuangannya." }
+      ];
+
+      var PER_LEVEL = 5;            // 5 soal x 3 babak = 15 soal
+      var TOTAL_Q = 15;
+      var POINTS_PER_Q = 100;       // skor = 100 per jawaban benar, maks 1500
+
+      var state = null;
+      var clockId = null;
+      var audioCtx = null;
+      var soundOn = true;
+      var lastPayload = null;
+      var lastResultCode = "";
+      var sendState = "idle";       // idle | pending | ok | fail
+      var adminRows = [];           // data dari aksi list (server)
+      var resultsHidden = false;
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function pickQuestions() {
+        var picked = [];
+        [1, 2, 3].forEach(function (lv) {
+          var pool = shuffle(QUESTIONS.filter(function (q) { return q.level === lv; }));
+          picked = picked.concat(pool.slice(0, PER_LEVEL));
+        });
+        return picked;
+      }
+      function fmtDur(sec) {
+        sec = Math.max(0, Math.round(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function fmtClock(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      // ---------- Suara ringan (WebAudio) ----------
+      function ensureAudio() {
+        if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; } }
+        if (audioCtx && audioCtx.state === "suspended") { audioCtx.resume(); }
+      }
+      function beep(freq, dur, type, delay) {
+        if (!soundOn || !audioCtx) return;
+        var t = audioCtx.currentTime + (delay || 0);
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.1, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + dur);
+      }
+      function sndPick() { beep(620, 0.07, "sine", 0); }
+      function sndWin() { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, 0.22, "sine", i * 0.13); }); }
+      function sndDrum() { beep(180, 0.16, "triangle", 0); beep(180, 0.16, "triangle", 0.22); beep(240, 0.3, "triangle", 0.44); }
+
+      // ---------- Navigasi layar ----------
+      function showScreen(name) {
+        ["start", "identity", "game", "result", "admin", "board"].forEach(function (s) {
+          $("screen-" + s).classList.toggle("hidden", s !== name);
+        });
+        $("page-wrap").classList.toggle("wide", name === "admin" || name === "board");
+        window.scrollTo(0, 0);
+      }
+
+      // ---------- Kode hasil (checksum = deteksi rusak/salah salin) ----------
+      function hashStr(str) { var h = 5381; for (var i = 0; i < str.length; i++) { h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; } return h.toString(16); }
+      function makeResultCode(p) {
+        var raw = [p.nama, p.kelas, p.nim, p.skor, p.benar, p.salah, p.durasi, p.pelanggaran].join("|");
+        return "KES1." + hashStr(raw + "::kuis-ekonomi-sma") + "." + p.skor;
+      }
+
+      // ---------- Mulai kuis ----------
+      function startGame() {
+        var nama = $("input-name").value.trim();
+        var kelas = $("input-class").value.trim();
+        var nim = $("input-nim").value.trim();
+        var missing = [];
+        if (nama.length < 3) missing.push("nama lengkap (minimal 3 huruf)");
+        if (!kelas) missing.push("kelas");
+        if (!nim) missing.push("NIM");
+        if (missing.length) {
+          var err = $("identity-error");
+          err.textContent = "Masih ada yang kosong: " + missing.join(", ") + ". Lengkapi dulu ya sebelum lanjut.";
+          err.classList.add("show");
+          window.scrollTo(0, 0);
+          return;
+        }
+        $("identity-error").classList.remove("show");
+        ensureAudio();
+        var qs = pickQuestions().map(function (q) {
+          return { q: q, order: shuffle([0, 1, 2, 3]), sel: -1 };
+        });
+        state = {
+          nama: nama, kelas: kelas, nim: nim,
+          items: qs, idx: 0, violations: 0,
+          startedAt: Date.now(), finished: false
+        };
+        $("hud-player").textContent = "👤 " + nama + " • " + kelas;
+        $("cheat-banner").className = "cheat-banner";
+        $("elapsed-val").textContent = "00:00";
+        showScreen("game");
+        buildNavGrid();
+        renderQuestion();
+        startClock();
+      }
+
+      function startClock() {
+        stopClock();
+        clockId = setInterval(function () {
+          if (!state || state.finished) return;
+          $("elapsed-val").textContent = fmtClock((Date.now() - state.startedAt) / 1000);
+        }, 500);
+      }
+      function stopClock() { if (clockId) { clearInterval(clockId); clockId = null; } }
+
+      // ---------- Anti-curangi: pindah tab/aplikasi, salin, klik kanan ----------
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && state && !state.finished && !$("screen-game").classList.contains("hidden")) {
+          state.violations++;
+          var b = $("cheat-banner");
+          b.textContent = "⚠️ Pelanggaran tercatat (" + state.violations + "): kamu meninggalkan halaman kuis. Pelanggaran ini ikut tercatat di hasil akhirmu — tetap di halaman ini sampai selesai ya.";
+          b.classList.add("show");
+          beep(200, 0.2, "square", 0);
+        }
+      });
+      document.addEventListener("contextmenu", function (e) { if (state && !state.finished && !$("screen-game").classList.contains("hidden")) e.preventDefault(); });
+      document.addEventListener("copy", function (e) { if (state && !state.finished && !$("screen-game").classList.contains("hidden")) e.preventDefault(); });
+
+      function catInfo(cat) {
+        if (cat === "in") return { cls: "tag-cat-in", label: "Pihak Internal" };
+        if (cat === "ex") return { cls: "tag-cat-ex", label: "Pihak Eksternal" };
+        return { cls: "tag-cat-mix", label: "Konsep Dasar" };
+      }
+      function levelLabel(lv) { return lv === 1 ? "Babak 1 • Mudah" : (lv === 2 ? "Babak 2 • Sedang" : "Babak 3 • Sulit"); }
+      function fullQuestionText(q) { return (q.scenario ? q.scenario + " " : "") + q.q; }
+      function answeredCount() { return state.items.filter(function (it) { return it.sel >= 0; }).length; }
+
+      function buildNavGrid() {
+        var grid = $("nav-grid");
+        grid.innerHTML = "";
+        state.items.forEach(function (it, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "nav-dot";
+          b.textContent = i + 1;
+          b.setAttribute("aria-label", "Ke soal " + (i + 1));
+          b.addEventListener("click", function () { state.idx = i; renderQuestion(); });
+          grid.appendChild(b);
+        });
+      }
+      function refreshNavGrid() {
+        var dots = $("nav-grid").children;
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("answered", state.items[i].sel >= 0);
+          dots[i].classList.toggle("current", i === state.idx);
+        }
+      }
+
+      function renderQuestion() {
+        var item = state.items[state.idx];
+        var q = item.q;
+        $("q-counter").textContent = "Soal " + (state.idx + 1) + " dari " + state.items.length;
+        $("q-answered-count").textContent = "Terjawab: " + answeredCount();
+        $("progress-fill").style.width = (answeredCount() / state.items.length * 100) + "%";
+        $("q-level").textContent = levelLabel(q.level);
+        var ci = catInfo(q.cat);
+        var catEl = $("q-cat");
+        catEl.textContent = ci.label;
+        catEl.className = "tag " + ci.cls;
+
+        var qt = $("q-text");
+        qt.innerHTML = "";
+        if (q.scenario) {
+          var sc = document.createElement("span");
+          sc.className = "scenario";
+          sc.textContent = q.scenario;
+          qt.appendChild(sc);
+        }
+        qt.appendChild(document.createTextNode(q.q));
+
+        var box = $("options");
+        box.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        item.order.forEach(function (origIdx, pos) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt" + (item.sel === pos ? " selected" : "");
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[pos];
+          btn.appendChild(letter);
+          btn.appendChild(document.createTextNode(q.options[origIdx]));
+          btn.addEventListener("click", function () {
+            item.sel = pos;
+            sndPick();
+            var all = box.querySelectorAll(".opt");
+            all.forEach(function (b, p) { b.classList.toggle("selected", p === pos); });
+            $("q-answered-count").textContent = "Terjawab: " + answeredCount();
+            $("progress-fill").style.width = (answeredCount() / state.items.length * 100) + "%";
+            refreshNavGrid();
+          });
+          box.appendChild(btn);
+        });
+
+        $("btn-prev").disabled = state.idx === 0;
+        $("btn-next").textContent = state.idx >= state.items.length - 1 ? "Soal Terakhir" : "Selanjutnya →";
+        $("btn-next").disabled = state.idx >= state.items.length - 1;
+        refreshNavGrid();
+      }
+
+      // ---------- Konfirmasi & penyelesaian ----------
+      function askFinish() {
+        var done = answeredCount();
+        var left = state.items.length - done;
+        $("confirm-text").textContent = left > 0
+          ? ("Kamu baru menjawab " + done + " dari " + state.items.length + " soal. " + left + " soal yang belum dijawab akan dihitung salah. Yakin mau mengakhiri kuis sekarang?")
+          : "Semua 15 soal sudah dijawab. Setelah diselesaikan, jawaban tidak bisa diubah lagi dan hasilmu langsung dikirim ke daftar hasil guru. Lanjutkan?";
+        $("modal-confirm").classList.add("show");
+      }
+
+      function buildResult() {
+        var benar = 0;
+        var jawaban = state.items.map(function (it) {
+          var q = it.q;
+          var isRight = it.sel >= 0 && it.order[it.sel] === q.answer;
+          if (isRight) benar++;
+          return {
+            q: fullQuestionText(q),
+            pilih: it.sel >= 0 ? q.options[it.order[it.sel]] : "(tidak dijawab)",
+            kunci: q.options[q.answer],
+            benar: isRight
+          };
+        });
+        var salah = TOTAL_Q - benar;
+        var durasi = Math.round((Date.now() - state.startedAt) / 1000);
+        return {
+          action: "submit",
+          nama: state.nama, kelas: state.kelas, nim: state.nim,
+          skor: benar * POINTS_PER_Q,
+          benar: benar, salah: salah,
+          persentase: Math.round(benar / TOTAL_Q * 100),
+          durasi: durasi,
+          pelanggaran: state.violations,
+          kode: "",
+          jawaban: jawaban
+        };
+      }
+
+      function finishGame() {
+        $("modal-confirm").classList.remove("show");
+        state.finished = true;
+        stopClock();
+        lastPayload = buildResult();
+        lastPayload.kode = makeResultCode(lastPayload);
+        lastResultCode = lastPayload.kode;
+        renderResult();
+        showScreen("result");
+        submitResult();
+      }
+
+      function gradeMessage(pct) {
+        if (pct >= 90) return "Luar biasa! Kamu layak menyandang gelar Akuntan Andalan — materi pemakai informasi akuntansi sudah kamu kuasai. 🎉";
+        if (pct >= 75) return "Hebat! Kamu sudah paham siapa saja pemakai informasi akuntansi dan kepentingannya. Sedikit lagi menuju sempurna.";
+        if (pct >= 55) return "Bagus! Dasar-dasarmu sudah kuat. Tinjau lagi pembahasan di bawah, terutama perbedaan kepentingan pihak internal dan eksternal.";
+        return "Terima kasih sudah menyelesaikan kuis! Baca lagi sekilas materi di halaman awal dan pembahasan di bawah — pemahamanmu pasti naik.";
+      }
+
+      function renderResult() {
+        var p = lastPayload;
+        $("result-heading").textContent = "🎉 Kuis Selesai, " + p.nama.split(" ")[0] + "!";
+        $("result-player").textContent = p.nama + " • " + p.kelas + " • NIM " + p.nim + (p.pelanggaran ? " • ⚠️ " + p.pelanggaran + " pelanggaran tercatat" : "");
+        $("rs-correct").textContent = p.benar;
+        $("rs-wrong").textContent = p.salah;
+        $("rs-time").textContent = fmtDur(p.durasi);
+        $("result-rank").textContent = gradeMessage(p.persentase);
+        $("result-code").textContent = lastResultCode;
+        $("copy-msg").textContent = "";
+
+        // Animasi ring persentase + penghitung skor
+        var ring = $("ring-fg");
+        var C = 2 * Math.PI * 72;
+        ring.style.strokeDasharray = C;
+        ring.style.strokeDashoffset = C;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { ring.style.strokeDashoffset = C * (1 - p.persentase / 100); });
+        });
+        var start = null;
+        function countStep(ts) {
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / 1100);
+          $("ring-pct").textContent = Math.round(p.persentase * t) + "%";
+          $("result-score").textContent = Math.round(p.skor * t);
+          if (t < 1) requestAnimationFrame(countStep);
+        }
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          $("ring-pct").textContent = p.persentase + "%";
+          $("result-score").textContent = p.skor;
+        } else { requestAnimationFrame(countStep); }
+
+        var list = $("review-list");
+        list.innerHTML = "";
+        state.items.forEach(function (it, i) {
+          var j = p.jawaban[i];
+          var item = document.createElement("div");
+          item.className = "review-item";
+          var rq = document.createElement("p");
+          rq.className = "rq";
+          rq.textContent = (i + 1) + ". " + j.q;
+          item.appendChild(rq);
+          var ra = document.createElement("p");
+          ra.className = "ra";
+          if (j.benar) {
+            ra.innerHTML = 'Jawabanmu: <span class="right"></span>';
+            ra.querySelector(".right").textContent = j.pilih + " — benar ✓";
+          } else {
+            ra.innerHTML = 'Jawabanmu: <span class="yours-wrong"></span> • Kunci jawaban: <span class="right"></span>';
+            ra.querySelector(".yours-wrong").textContent = j.pilih;
+            ra.querySelector(".right").textContent = j.kunci;
+          }
+          item.appendChild(ra);
+          var rex = document.createElement("p");
+          rex.className = "rex";
+          rex.textContent = it.q.explain;
+          item.appendChild(rex);
+          list.appendChild(item);
+        });
+
+        if (p.persentase >= 70) { sndWin(); confetti(60); }
+      }
+
+      // ---------- Kirim hasil ke Google Sheets ----------
+      function setSendStatus(kind, text) {
+        var el = $("send-status");
+        el.className = "send-status show " + kind;
+        el.textContent = text;
+        $("btn-retry-send").classList.toggle("hidden", kind !== "fail");
+      }
+      function apiPost(payload) {
+        return fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        }).then(function (res) { return res.text(); }).then(function (txt) {
+          try { return JSON.parse(txt); } catch (e) { return { ok: true, raw: txt }; }
+        });
+      }
+      function submitResult() {
+        if (!lastPayload || sendState === "pending") return;
+        sendState = "pending";
+        setSendStatus("pending", "⏳ Mengirim hasilmu ke daftar hasil guru…");
+        apiPost(lastPayload).then(function (r) {
+          if (r && (r.ok === false || r.error)) throw new Error(r.error || "server");
+          sendState = "ok";
+          setSendStatus("ok", "✅ Hasilmu sudah terkirim dan tercatat di daftar hasil guru/presenter.");
+        }).catch(function () {
+          sendState = "fail";
+          setSendStatus("fail", "⚠️ Hasil belum terkirim (koneksi/server bermasalah). Nilaimu tetap tampil di sini — tekan Kirim Ulang, atau tunjukkan Kode Hasil di bawah ke guru.");
+        });
+      }
+
+      function confetti(n) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var box = $("confetti");
+        var colors = ["#0e6b45", "#e8930c", "#35b57e", "#f2a93b", "#d63b52"];
+        for (var i = 0; i < (n || 60); i++) {
+          var pc = document.createElement("div");
+          pc.className = "confetti-piece";
+          var size = 6 + Math.random() * 7;
+          pc.style.width = size + "px";
+          pc.style.height = size * (0.5 + Math.random()) + "px";
+          pc.style.left = Math.random() * 100 + "vw";
+          pc.style.background = colors[i % colors.length];
+          pc.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+          pc.style.animationDelay = (Math.random() * 0.5) + "s";
+          box.appendChild(pc);
+        }
+        setTimeout(function () { box.innerHTML = ""; }, 4200);
+      }
+
+      // ================= ADMIN =================
+      function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+      function setToken(t) { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+      function pickField(r, keys) {
+        for (var i = 0; i < keys.length; i++) {
+          var v = r[keys[i]];
+          if (v !== undefined && v !== null && v !== "") return v;
+        }
+        return "";
+      }
+      function toNum(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+      function normRow(r) {
+        if (!r || typeof r !== "object") return null;
+        var jawaban = pickField(r, ["jawaban", "Jawaban", "detail", "Detail"]);
+        if (typeof jawaban === "string") { try { jawaban = JSON.parse(jawaban); } catch (e) { jawaban = []; } }
+        if (!Array.isArray(jawaban)) jawaban = [];
+        var statusRaw = String(pickField(r, ["status", "Status"]) || "");
+        var skor = toNum(pickField(r, ["skor", "Skor", "nilai", "Nilai"]));
+        var selesai = /selesai|sudah|complete|done|finish/i.test(statusRaw) || (!statusRaw && skor !== null);
+        return {
+          nama: String(pickField(r, ["nama", "Nama", "name"]) || "—"),
+          kelas: String(pickField(r, ["kelas", "Kelas"]) || "—"),
+          nim: String(pickField(r, ["nim", "NIM", "nis", "NIS"]) || "—"),
+          skor: skor,
+          benar: toNum(pickField(r, ["benar", "Benar"])),
+          salah: toNum(pickField(r, ["salah", "Salah"])),
+          persentase: toNum(pickField(r, ["persentase", "Persentase", "persen"])),
+          durasi: toNum(pickField(r, ["durasi", "Durasi", "waktu_pengerjaan"])),
+          pelanggaran: toNum(pickField(r, ["pelanggaran", "Pelanggaran"])) || 0,
+          kode: String(pickField(r, ["kode", "Kode"]) || ""),
+          waktu: String(pickField(r, ["waktu", "Waktu", "timestamp", "Timestamp", "tanggal"]) || ""),
+          selesai: selesai,
+          statusLabel: statusRaw || (selesai ? "Selesai" : "Belum selesai"),
+          jawaban: jawaban
+        };
+      }
+      function extractRows(resp) {
+        var arr = null;
+        if (Array.isArray(resp)) arr = resp;
+        else if (resp && typeof resp === "object") {
+          var keys = ["data", "results", "rows", "peserta", "hasil", "items"];
+          for (var i = 0; i < keys.length; i++) {
+            if (Array.isArray(resp[keys[i]])) { arr = resp[keys[i]]; break; }
+            if (resp[keys[i]] && Array.isArray(resp[keys[i]].rows)) { arr = resp[keys[i]].rows; break; }
+          }
+        }
+        if (!arr) return [];
+        return arr.map(normRow).filter(function (r) { return r !== null; });
+      }
+
+      function setAdminMsg(text, kind) {
+        var m = $("admin-msg");
+        m.textContent = text || "";
+        m.className = "admin-msg" + (kind ? " " + kind : "");
+      }
+
+      function loadAdminData() {
+        var token = getToken();
+        if (!token) { showAdminLogin(""); return; }
+        $("admin-login").classList.add("hidden");
+        $("admin-panel").classList.remove("hidden");
+        setAdminMsg("⏳ Mengambil data terbaru dari Google Sheets…", "");
+        $("btn-refresh").disabled = true;
+        apiPost({ action: "list", token: token }).then(function (resp) {
+          $("btn-refresh").disabled = false;
+          if (resp && (resp.ok === false || resp.error)) {
+            throw new Error(resp.error || "Token ditolak server.");
+          }
+          adminRows = extractRows(resp);
+          setAdminMsg("✅ Data diperbarui — " + adminRows.length + " peserta tercatat.", "ok");
+          renderAdmin();
+        }).catch(function (err) {
+          $("btn-refresh").disabled = false;
+          adminRows = [];
+          renderAdmin();
+          setAdminMsg("⚠️ Gagal mengambil data: " + (err && err.message ? err.message : "koneksi bermasalah") + ". Periksa token admin atau koneksi, lalu tekan Refresh Data.", "err");
+        });
+      }
+
+      function showAdminLogin(msg) {
+        $("admin-panel").classList.add("hidden");
+        $("admin-login").classList.remove("hidden");
+        var err = $("admin-error");
+        if (msg) { err.textContent = msg; err.classList.add("show"); } else { err.classList.remove("show"); }
+      }
+
+      function sortedRows() {
+        var rows = adminRows.slice();
+        if ($("admin-sort").checked) {
+          rows.sort(function (a, b) {
+            var sa = a.skor == null ? -1 : a.skor, sb = b.skor == null ? -1 : b.skor;
+            if (sb !== sa) return sb - sa;
+            var da = a.durasi == null ? 1e12 : a.durasi, db = b.durasi == null ? 1e12 : b.durasi;
+            return da - db;
+          });
+        }
+        return rows;
+      }
+
+      function renderAdmin() {
+        var total = adminRows.length;
+        var doneRows = adminRows.filter(function (r) { return r.selesai; });
+        var skorList = doneRows.map(function (r) { return r.skor; }).filter(function (s) { return s != null; });
+        $("adm-total").textContent = total;
+        $("adm-done").textContent = doneRows.length;
+        $("adm-pending").textContent = total - doneRows.length;
+        $("adm-top").textContent = skorList.length ? Math.max.apply(null, skorList) : 0;
+        $("adm-avg").textContent = skorList.length ? Math.round(skorList.reduce(function (a, b) { return a + b; }, 0) / skorList.length) : 0;
+
+        var q = $("admin-search").value.trim().toLowerCase();
+        var rows = sortedRows().filter(function (r) {
+          return !q || r.nama.toLowerCase().indexOf(q) >= 0 || r.nim.toLowerCase().indexOf(q) >= 0;
+        });
+        var tbody = $("admin-tbody");
+        tbody.innerHTML = "";
+        rows.forEach(function (r, i) {
+          var tr = document.createElement("tr");
+          var statusBadge = r.selesai
+            ? '<span class="badge">Selesai</span>'
+            : '<span class="badge bad">Belum selesai</span>';
+          if (r.selesai && r.pelanggaran > 0) statusBadge += ' <span class="badge warn">⚠️ ' + r.pelanggaran + ' pelanggaran</span>';
+          tr.innerHTML =
+            '<td data-label="No">' + (i + 1) + "</td>" +
+            '<td data-label="Nama"><b>' + esc(r.nama) + "</b></td>" +
+            '<td data-label="Kelas">' + esc(r.kelas) + "</td>" +
+            '<td data-label="NIM">' + esc(r.nim) + "</td>" +
+            '<td data-label="Skor" class="num"><b>' + (r.skor == null ? "—" : r.skor) + "</b></td>" +
+            '<td data-label="Status">' + statusBadge + "</td>" +
+            '<td data-label="Aksi"><button type="button" class="btn-detail">Lihat Detail Jawaban</button></td>';
+          tr.querySelector(".btn-detail").addEventListener("click", function () { openDetail(r); });
+          tbody.appendChild(tr);
+        });
+        $("admin-empty").classList.toggle("hidden", total !== 0);
+        $("admin-nomatch").classList.toggle("hidden", !(total > 0 && rows.length === 0));
+      }
+
+      function openDetail(r) {
+        $("detail-head").innerHTML =
+          "<b>" + esc(r.nama) + "</b> • " + esc(r.kelas) + " • NIM " + esc(r.nim) + "<br>" +
+          "Skor akhir: <b>" + (r.skor == null ? "—" : r.skor) + "</b>" +
+          (r.benar != null ? " • Benar: <b>" + r.benar + "</b>" : "") +
+          (r.salah != null ? " • Salah: <b>" + r.salah + "</b>" : "") +
+          (r.persentase != null ? " • Nilai: <b>" + r.persentase + "%</b>" : "") +
+          (r.durasi != null ? " • Durasi: <b>" + fmtDur(r.durasi) + "</b>" : "") +
+          (r.pelanggaran ? ' • <span class="badge warn">⚠️ ' + r.pelanggaran + " pelanggaran</span>" : "") +
+          (r.waktu ? "<br><span style='color:var(--ink-soft)'>Dikirim: " + esc(r.waktu) + "</span>" : "");
+        var list = $("detail-list");
+        list.innerHTML = "";
+        if (!r.jawaban.length) {
+          list.innerHTML = '<p style="color:var(--ink-soft)">Rincian jawaban per soal tidak tersedia untuk peserta ini.</p>';
+        } else {
+          r.jawaban.forEach(function (j, i) {
+            var benar = j.benar === true || j.benar === "true" || j.benar === 1;
+            var d = document.createElement("div");
+            d.className = "detail-item " + (benar ? "ok" : "no");
+            d.innerHTML =
+              '<p class="dq">' + (i + 1) + ". " + esc(j.q || j.soal || "") + "</p>" +
+              '<p class="da">Jawaban peserta: <b>' + esc(j.pilih || j.jawaban || "—") + "</b><br>" +
+              "Kunci jawaban: <b>" + esc(j.kunci || "—") + "</b> • " +
+              (benar ? '<span style="color:var(--good);font-weight:800">✓ Benar</span>' : '<span style="color:var(--bad);font-weight:800">✗ Salah</span>') + "</p>";
+            list.appendChild(d);
+          });
+        }
+        $("modal-detail").classList.add("show");
+      }
+
+      // ================= LEADERBOARD & PENGUMUMAN =================
+      function rankedRows() {
+        return adminRows.filter(function (r) { return r.selesai && r.skor != null; }).sort(function (a, b) {
+          if (b.skor !== a.skor) return b.skor - a.skor;
+          var da = a.durasi == null ? 1e12 : a.durasi, db = b.durasi == null ? 1e12 : b.durasi;
+          return da - db;
+        });
+      }
+      function initials(name) {
+        var parts = String(name || "?").trim().split(/\s+/);
+        var s = (parts[0] ? parts[0].charAt(0) : "?") + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : "");
+        return s.toUpperCase();
+      }
+      function podHTML(r, place, cls) {
+        if (!r) return '<div class="pod ' + cls + ' revealed" style="visibility:hidden"></div>';
+        return '<div class="pod ' + cls + '" data-place="' + place + '">' +
+          (place === 1 ? '<div class="crown" aria-hidden="true">👑</div>' : "") +
+          '<div class="avatar">' + esc(initials(r.nama)) + "</div>" +
+          '<div class="pname">' + esc(r.nama) + "</div>" +
+          '<div class="pmeta">' + esc(r.kelas) + (r.durasi != null ? " • " + fmtDur(r.durasi) : "") + "</div>" +
+          '<div class="pscore">' + r.skor + " poin</div>" +
+          '<div class="pod-bar">' + place + "</div></div>";
+      }
+      function renderBoard(revealed) {
+        var rows = rankedRows();
+        var podium = $("podium");
+        podium.innerHTML = podHTML(rows[1], 2, "second") + podHTML(rows[0], 1, "first") + podHTML(rows[2], 3, "third");
+        $("board-empty").classList.toggle("hidden", rows.length > 0);
+        if (revealed) {
+          podium.querySelectorAll(".pod").forEach(function (p) { p.classList.add("revealed"); });
+          renderRankList();
+        } else {
+          $("rank-list").classList.add("hidden");
+        }
+      }
+      function renderRankList() {
+        var rows = rankedRows();
+        var list = $("rank-list");
+        list.innerHTML = "";
+        rows.forEach(function (r, i) {
+          var d = document.createElement("div");
+          d.className = "rank-row";
+          d.innerHTML =
+            '<span class="rno">' + (i + 1) + "</span>" +
+            '<span><span class="rname">' + esc(r.nama) + '</span><br><span class="rmeta">' + esc(r.kelas) + " • NIM " + esc(r.nim) + (r.durasi != null ? " • " + fmtDur(r.durasi) : "") + "</span></span>" +
+            '<span class="rscore">' + r.skor + "</span>";
+          list.appendChild(d);
+        });
+        list.classList.toggle("hidden", rows.length === 0);
+      }
+      function revealPod(place) {
+        var p = $("podium").querySelector('[data-place="' + place + '"]');
+        if (p) p.classList.add("revealed");
+      }
+
+      var announceTimers = [];
+      function clearAnnounceTimers() { announceTimers.forEach(clearTimeout); announceTimers = []; }
+      function later(fn, ms) { announceTimers.push(setTimeout(fn, ms)); }
+
+      function startAnnouncement() {
+        var rows = rankedRows();
+        if (!rows.length) { renderBoard(true); return; }
+        clearAnnounceTimers();
+        renderBoard(false);
+        ensureAudio();
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) {
+          revealPod(3); revealPod(2); revealPod(1);
+          renderRankList();
+          confetti(70);
+          return;
+        }
+        var overlay = $("countdown-overlay");
+        var num = $("cd-num");
+        overlay.classList.add("show");
+        sndDrum();
+        var seq = ["3", "2", "1"];
+        seq.forEach(function (s, i) {
+          later(function () {
+            num.textContent = s;
+            num.classList.remove("pop");
+            void num.offsetWidth;
+            num.classList.add("pop");
+            beep(440 + i * 60, 0.12, "sine", 0);
+          }, i * 950);
+        });
+        later(function () {
+          overlay.classList.remove("show");
+          revealPod(3);
+          beep(523, 0.2, "sine", 0);
+        }, seq.length * 950 + 150);
+        later(function () { revealPod(2); beep(659, 0.2, "sine", 0); }, seq.length * 950 + 1400);
+        later(function () {
+          revealPod(1);
+          sndWin();
+          confetti(90);
+        }, seq.length * 950 + 2700);
+        later(function () { renderRankList(); }, seq.length * 950 + 3900);
+      }
+
+      // ================= EVENTS =================
+      $("btn-to-identity").addEventListener("click", function () { ensureAudio(); showScreen("identity"); });
+      $("btn-back-start").addEventListener("click", function () { showScreen("start"); });
+      $("btn-start").addEventListener("click", startGame);
+      $("btn-prev").addEventListener("click", function () { if (state && state.idx > 0) { state.idx--; renderQuestion(); } });
+      $("btn-next").addEventListener("click", function () { if (state && state.idx < state.items.length - 1) { state.idx++; renderQuestion(); } });
+      $("btn-finish").addEventListener("click", askFinish);
+      $("btn-confirm-no").addEventListener("click", function () { $("modal-confirm").classList.remove("show"); });
+      $("btn-confirm-yes").addEventListener("click", finishGame);
+      $("btn-retry-send").addEventListener("click", function () { sendState = "idle"; submitResult(); });
+      $("btn-again").addEventListener("click", function () { sendState = "idle"; showScreen("identity"); });
+      $("btn-copy-code").addEventListener("click", function () {
+        var done = function () { $("copy-msg").textContent = "✅ Kode tersalin!"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(lastResultCode).then(done, done); } else { done(); }
+      });
+      $("btn-download").addEventListener("click", function () {
+        if (!lastPayload) return;
+        var p = lastPayload;
+        var text = "KARTU HASIL — ECONOMICS QUIZ\nPemakaian Informasi Akuntansi Internal & Eksternal\n\nNama: " + p.nama + "\nKelas: " + p.kelas + "\nNIM: " + p.nim + "\nSkor: " + p.skor + " / 1500\nBenar: " + p.benar + "\nSalah: " + p.salah + "\nNilai: " + p.persentase + "%\nDurasi: " + fmtDur(p.durasi) + "\nPelanggaran: " + p.pelanggaran + "\n\nKode hasil:\n" + lastResultCode + "\n";
+        var blob = new Blob([text], { type: "text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "hasil-kuis-" + p.nama.replace(/\s+/g, "-").toLowerCase() + ".txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      });
+
+      $("btn-open-admin").addEventListener("click", function () {
+        showScreen("admin");
+        if (getToken()) { loadAdminData(); } else { showAdminLogin(""); }
+      });
+      $("btn-back-home").addEventListener("click", function () { showScreen("start"); });
+      $("btn-admin-login").addEventListener("click", function () {
+        var t = $("input-token").value.trim();
+        if (!t) { showAdminLogin("Token admin wajib diisi."); return; }
+        setToken(t);
+        $("input-token").value = "";
+        loadAdminData();
+      });
+      $("input-token").addEventListener("keydown", function (e) { if (e.key === "Enter") $("btn-admin-login").click(); });
+      $("btn-refresh").addEventListener("click", loadAdminData);
+      $("btn-logout").addEventListener("click", function () {
+        setToken("");
+        adminRows = [];
+        showAdminLogin("");
+      });
+      $("btn-toggle-results").addEventListener("click", function () {
+        resultsHidden = !resultsHidden;
+        $("admin-results-zone").classList.toggle("hidden", resultsHidden);
+        $("btn-toggle-results").textContent = resultsHidden ? "Tampilkan Hasil" : "Sembunyikan Hasil";
+      });
+      $("admin-search").addEventListener("input", renderAdmin);
+      $("admin-sort").addEventListener("change", renderAdmin);
+      $("btn-show-board").addEventListener("click", function () {
+        clearAnnounceTimers();
+        showScreen("board");
+        renderBoard(false);
+      });
+      $("btn-announce").addEventListener("click", startAnnouncement);
+      $("btn-show-all-ranks").addEventListener("click", function () {
+        clearAnnounceTimers();
+        $("countdown-overlay").classList.remove("show");
+        renderBoard(true);
+      });
+      $("btn-board-back").addEventListener("click", function () { clearAnnounceTimers(); showScreen("admin"); });
+      $("btn-board-close").addEventListener("click", function () {
+        clearAnnounceTimers();
+        $("countdown-overlay").classList.remove("show");
+        showScreen("admin");
+      });
+      $("btn-detail-close").addEventListener("click", function () { $("modal-detail").classList.remove("show"); });
+      $("modal-detail").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("show"); });
+      $("modal-confirm").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("show"); });
+
+      document.addEventListener("keydown", function (e) {
+        if ($("screen-game").classList.contains("hidden") || !state || state.finished) return;
+        if ($("modal-confirm").classList.contains("show")) return;
+        if (["1", "2", "3", "4"].indexOf(e.key) >= 0) {
+          var pos = parseInt(e.key, 10) - 1;
+          var opts = $("options").children;
+          if (opts[pos]) opts[pos].click();
+        } else if (e.key === "ArrowRight" && state.idx < state.items.length - 1) { state.idx++; renderQuestion(); }
+        else if (e.key === "ArrowLeft" && state.idx > 0) { state.idx--; renderQuestion(); }
+      });
+    </script>
+  </body>
+</html>
